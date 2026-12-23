@@ -1,0 +1,12 @@
+.env
+data/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+evaluation/results/2*
+.streamlit/secrets.toml
+
+*.zip
+dist/

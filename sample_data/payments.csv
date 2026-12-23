@@ -1,0 +1,673 @@
+payment_id,order_id,payment_date,payment_status,payment_method,amount
+1,1,2025-06-02,refunded,Cash on Delivery,5774.0
+2,2,2025-06-05,completed,UPI,428.0
+3,3,2025-06-08,refunded,Credit Card,560.0
+4,4,2025-06-11,completed,UPI,10212.0
+5,5,2025-06-13,completed,Debit Card,3630.8
+6,6,2025-06-12,completed,Credit Card,6432.0
+7,7,2025-06-13,completed,Credit Card,6033.3
+8,8,2025-06-13,completed,UPI,3885.0
+9,9,2025-06-15,pending,UPI,4140.3
+10,10,2025-06-16,completed,Debit Card,5690.0
+11,11,2025-06-16,failed,UPI,333.0
+12,12,2025-06-18,completed,Cash on Delivery,1880.0
+13,13,2025-06-19,completed,UPI,3126.0
+14,14,2025-06-19,refunded,Credit Card,1664.0
+15,15,2025-06-21,completed,Cash on Delivery,80220.0
+16,16,2025-06-26,completed,Net Banking,2277.0
+17,17,2025-06-27,completed,Debit Card,759.0
+18,18,2025-06-27,completed,UPI,7184.0
+19,19,2025-06-27,completed,UPI,6252.0
+20,20,2025-06-27,completed,Debit Card,9652.0
+21,21,2025-06-30,completed,UPI,379.0
+22,22,2025-07-02,completed,Debit Card,3535.4
+23,23,2025-07-03,refunded,Credit Card,761.4
+24,24,2025-07-04,refunded,UPI,41276.0
+25,25,2025-07-06,completed,Net Banking,65520.0
+26,26,2025-07-05,completed,Credit Card,1471.5
+27,27,2025-07-08,completed,Debit Card,7916.8
+28,28,2025-07-10,completed,Net Banking,83002.0
+29,29,2025-07-10,refunded,UPI,10492.8
+30,30,2025-07-15,completed,Credit Card,17750.0
+31,31,2025-07-14,completed,Cash on Delivery,2424.0
+32,32,2025-07-14,completed,Credit Card,5120.95
+33,33,2025-07-15,refunded,Net Banking,18300.3
+34,34,2025-07-16,completed,Credit Card,1796.0
+35,35,2025-07-16,completed,UPI,11818.0
+36,36,2025-07-17,failed,Credit Card,3220.0
+37,37,2025-07-17,completed,UPI,1235.0
+38,38,2025-07-17,refunded,Net Banking,4158.0
+39,39,2025-07-19,completed,UPI,5766.0
+40,40,2025-07-19,completed,UPI,1700.0
+41,41,2025-07-22,completed,UPI,4086.4
+42,42,2025-07-23,completed,UPI,5408.9
+43,43,2025-07-27,completed,Net Banking,1138.0
+44,44,2025-07-27,completed,Net Banking,379.0
+45,45,2025-07-27,completed,UPI,14678.0
+46,46,2025-07-30,completed,Credit Card,10530.8
+47,47,2025-07-31,refunded,Cash on Delivery,26230.0
+48,48,2025-08-01,completed,UPI,3866.0
+49,49,2025-08-03,completed,Net Banking,1008.0
+50,50,2025-08-03,completed,Credit Card,3622.8
+51,51,2025-08-03,completed,UPI,7262.7
+52,52,2025-08-03,refunded,Net Banking,9309.7
+53,53,2025-08-03,completed,Cash on Delivery,3503.2
+54,54,2025-08-04,completed,UPI,7051.8
+55,55,2025-08-06,completed,Net Banking,20880.0
+56,56,2025-08-06,completed,Credit Card,759.0
+57,57,2025-08-10,completed,UPI,1509.0
+58,58,2025-08-09,completed,Cash on Delivery,9959.8
+59,59,2025-08-10,failed,Net Banking,2036.8
+60,60,2025-08-10,completed,UPI,7624.7
+61,61,2025-08-14,completed,UPI,2276.0
+62,62,2025-08-15,completed,Credit Card,1312.0
+63,63,2025-08-14,completed,Credit Card,7903.6
+64,64,2025-08-15,completed,Net Banking,1796.0
+65,65,2025-08-15,completed,Cash on Delivery,4520.0
+66,66,2025-08-17,completed,UPI,2385.0
+67,67,2025-08-16,completed,UPI,3785.7
+68,68,2025-08-18,failed,UPI,7014.8
+69,68,2025-08-18,completed,Cash on Delivery,7014.8
+70,69,2025-08-19,completed,UPI,8064.2
+71,70,2025-08-21,completed,Net Banking,3866.0
+72,71,2025-08-22,completed,UPI,2366.0
+73,72,2025-08-22,completed,UPI,23188.0
+74,73,2025-08-23,completed,Credit Card,2260.0
+75,74,2025-08-23,refunded,UPI,2039.6
+76,75,2025-08-27,completed,Credit Card,2277.0
+77,76,2025-08-28,completed,Cash on Delivery,4000.8
+78,77,2025-08-28,completed,Credit Card,5926.0
+79,78,2025-08-29,completed,Debit Card,42458.7
+80,79,2025-09-01,completed,UPI,3232.8
+81,80,2025-09-02,completed,Credit Card,5411.3
+82,81,2025-09-03,completed,Credit Card,3854.6
+83,82,2025-09-04,completed,Credit Card,3974.8
+84,83,2025-09-05,completed,UPI,3390.0
+85,84,2025-09-05,completed,Net Banking,11380.0
+86,85,2025-09-05,completed,UPI,1786.0
+87,86,2025-09-06,refunded,UPI,12120.0
+88,87,2025-09-06,completed,Debit Card,3878.0
+89,88,2025-09-09,completed,Debit Card,22011.6
+90,89,2025-09-10,completed,UPI,1130.0
+91,90,2025-09-11,refunded,Credit Card,3030.0
+92,91,2025-09-12,failed,Net Banking,3638.0
+93,92,2025-09-13,completed,UPI,60364.8
+94,93,2025-09-13,completed,Debit Card,7612.6
+95,94,2025-09-17,completed,UPI,3231.9
+96,95,2025-09-20,completed,Net Banking,9066.2
+97,96,2025-09-19,completed,UPI,17936.0
+98,97,2025-09-20,completed,UPI,64096.0
+99,98,2025-09-21,completed,UPI,3835.2
+100,99,2025-09-21,completed,Credit Card,3446.0
+101,100,2025-09-24,completed,UPI,966.45
+102,101,2025-09-23,completed,UPI,4245.0
+103,102,2025-09-25,completed,UPI,6646.7
+104,103,2025-09-26,completed,Debit Card,1700.0
+105,104,2025-09-26,completed,Debit Card,10072.8
+106,105,2025-09-28,completed,UPI,4732.0
+107,106,2025-09-29,completed,Cash on Delivery,2366.0
+108,107,2025-09-30,completed,Credit Card,5680.0
+109,108,2025-09-30,completed,UPI,9806.0
+110,109,2025-09-30,completed,Credit Card,5225.5
+111,110,2025-09-30,completed,Credit Card,37735.4
+112,111,2025-10-01,completed,UPI,4076.0
+113,112,2025-10-03,completed,Credit Card,6632.0
+114,113,2025-10-02,completed,Net Banking,2926.0
+115,114,2025-10-03,completed,UPI,5968.8
+116,115,2025-10-04,completed,Net Banking,3096.55
+117,116,2025-10-04,completed,UPI,3668.0
+118,117,2025-10-05,completed,Credit Card,3620.4
+119,118,2025-10-05,completed,Cash on Delivery,385.2
+120,119,2025-10-05,completed,Credit Card,6286.6
+121,120,2025-10-06,completed,Credit Card,2744.0
+122,121,2025-10-07,failed,Cash on Delivery,13422.0
+123,122,2025-10-09,completed,UPI,3631.0
+124,123,2025-10-09,pending,Cash on Delivery,2025.0
+125,124,2025-10-09,completed,UPI,5100.0
+126,125,2025-10-11,completed,Net Banking,5149.4
+127,126,2025-10-14,completed,UPI,1130.0
+128,127,2025-10-15,completed,Credit Card,1692.0
+129,128,2025-10-17,completed,Cash on Delivery,3686.0
+130,129,2025-10-18,completed,UPI,6060.0
+131,130,2025-10-18,completed,Credit Card,9161.4
+132,131,2025-10-18,refunded,UPI,2906.0
+133,132,2025-10-19,failed,Cash on Delivery,675.0
+134,132,2025-10-20,completed,Debit Card,675.0
+135,133,2025-10-19,completed,Net Banking,15667.2
+136,134,2025-10-22,completed,UPI,9942.0
+137,135,2025-10-22,completed,Credit Card,39819.8
+138,136,2025-10-22,refunded,Debit Card,4643.6
+139,137,2025-10-22,completed,Credit Card,2034.0
+140,138,2025-10-23,completed,Credit Card,2899.4
+141,139,2025-10-23,completed,Debit Card,8520.0
+142,140,2025-10-24,completed,UPI,4974.7
+143,141,2025-10-25,completed,UPI,3308.0
+144,142,2025-10-26,completed,Debit Card,12392.8
+145,143,2025-10-26,completed,Net Banking,3571.4
+146,144,2025-10-29,failed,UPI,17984.0
+147,145,2025-10-29,completed,Net Banking,2949.0
+148,146,2025-10-29,refunded,UPI,7916.0
+149,147,2025-11-01,completed,Debit Card,2864.3
+150,148,2025-11-03,completed,UPI,940.0
+151,149,2025-11-02,completed,UPI,10530.2
+152,150,2025-11-04,failed,UPI,4818.0
+153,151,2025-11-04,completed,Net Banking,12776.0
+154,152,2025-11-05,completed,Debit Card,6189.4
+155,153,2025-11-06,completed,Debit Card,4056.0
+156,154,2025-11-07,completed,Credit Card,2260.0
+157,155,2025-11-06,completed,UPI,12740.4
+158,156,2025-11-07,refunded,Cash on Delivery,4104.1
+159,157,2025-11-09,completed,UPI,2840.0
+160,158,2025-11-11,completed,Credit Card,12136.8
+161,159,2025-11-12,completed,UPI,9388.8
+162,160,2025-11-12,completed,UPI,3972.0
+163,161,2025-11-12,failed,UPI,4827.4
+164,162,2025-11-14,failed,Cash on Delivery,2946.8
+165,162,2025-11-14,completed,UPI,2946.8
+166,163,2025-11-14,completed,Net Banking,5282.0
+167,164,2025-11-14,completed,UPI,9067.6
+168,165,2025-11-17,completed,Cash on Delivery,11343.5
+169,166,2025-11-18,completed,UPI,3220.0
+170,167,2025-11-19,failed,Credit Card,4922.0
+171,168,2025-11-19,completed,UPI,1512.0
+172,169,2025-11-19,completed,UPI,4636.0
+173,170,2025-11-20,completed,Credit Card,10310.0
+174,171,2025-11-22,completed,Debit Card,3030.0
+175,172,2025-11-21,completed,Debit Card,3316.0
+176,173,2025-11-23,completed,UPI,64838.0
+177,174,2025-11-24,completed,UPI,2926.0
+178,175,2025-11-24,completed,UPI,2556.0
+179,176,2025-11-26,refunded,UPI,2034.0
+180,177,2025-11-28,completed,Debit Card,1450.95
+181,178,2025-11-27,completed,Credit Card,846.0
+182,179,2025-11-28,failed,UPI,8468.7
+183,180,2025-11-28,completed,Credit Card,2608.7
+184,181,2025-11-28,completed,Debit Card,6966.0
+185,182,2025-11-28,completed,UPI,2192.1
+186,183,2025-11-28,completed,UPI,7564.0
+187,184,2025-11-28,failed,UPI,62966.0
+188,185,2025-11-30,completed,UPI,5300.0
+189,186,2025-11-30,completed,UPI,7096.0
+190,187,2025-12-02,completed,Credit Card,3911.6
+191,188,2025-12-02,failed,UPI,1130.0
+192,188,2025-12-02,completed,Credit Card,1130.0
+193,189,2025-12-03,completed,Credit Card,2276.0
+194,190,2025-12-04,completed,UPI,14268.5
+195,191,2025-12-06,completed,UPI,28254.0
+196,192,2025-12-06,completed,UPI,1796.0
+197,193,2025-12-06,completed,UPI,7210.5
+198,194,2025-12-07,completed,Credit Card,11086.0
+199,195,2025-12-09,completed,Credit Card,6158.4
+200,196,2025-12-10,completed,UPI,21268.4
+201,197,2025-12-10,completed,Credit Card,1862.4
+202,198,2025-12-10,completed,UPI,2650.0
+203,199,2025-12-12,completed,Net Banking,2650.0
+204,200,2025-12-13,completed,UPI,6074.7
+205,201,2025-12-15,completed,UPI,1615.0
+206,202,2025-12-15,completed,UPI,4687.5
+207,203,2025-12-16,failed,UPI,4068.0
+208,203,2025-12-16,completed,UPI,4068.0
+209,204,2025-12-18,completed,Credit Card,78720.0
+210,205,2025-12-19,completed,UPI,11049.4
+211,206,2025-12-20,completed,UPI,2852.0
+212,207,2025-12-20,completed,Credit Card,18588.0
+213,208,2025-12-20,failed,Cash on Delivery,2356.0
+214,209,2025-12-21,completed,UPI,2308.5
+215,210,2025-12-21,completed,UPI,3411.4
+216,211,2025-12-21,completed,Credit Card,9236.4
+217,212,2025-12-23,failed,Credit Card,11390.0
+218,212,2025-12-24,completed,Cash on Delivery,11390.0
+219,213,2025-12-25,failed,Net Banking,5718.2
+220,214,2025-12-25,failed,UPI,3126.0
+221,214,2025-12-25,completed,Cash on Delivery,3126.0
+222,215,2025-12-26,completed,Debit Card,5920.8
+223,216,2025-12-27,completed,Credit Card,3126.0
+224,217,2025-12-26,completed,Credit Card,8998.0
+225,218,2025-12-29,completed,UPI,70407.0
+226,219,2025-12-31,completed,UPI,2640.0
+227,220,2026-01-01,completed,Cash on Delivery,44346.0
+228,221,2026-01-03,completed,Cash on Delivery,11990.0
+229,222,2026-01-03,completed,Credit Card,14050.0
+230,223,2026-01-02,completed,UPI,6482.0
+231,224,2026-01-03,completed,UPI,2871.0
+232,225,2026-01-04,completed,Net Banking,5660.0
+233,226,2026-01-05,completed,Credit Card,7074.0
+234,227,2026-01-05,completed,Credit Card,23585.5
+235,228,2026-01-06,completed,Debit Card,12373.0
+236,229,2026-01-07,completed,Cash on Delivery,18616.0
+237,230,2026-01-07,failed,Credit Card,2840.5
+238,231,2026-01-11,completed,Credit Card,16621.5
+239,232,2026-01-12,failed,UPI,4331.5
+240,232,2026-01-12,completed,Credit Card,4331.5
+241,233,2026-01-12,completed,UPI,2396.0
+242,234,2026-01-14,completed,Net Banking,11765.0
+243,235,2026-01-18,completed,Credit Card,2580.0
+244,236,2026-01-21,completed,UPI,3487.0
+245,237,2026-01-21,completed,UPI,7778.0
+246,238,2026-01-26,completed,UPI,10638.3
+247,239,2026-01-25,completed,Net Banking,5130.0
+248,240,2026-01-26,completed,Net Banking,7959.0
+249,241,2026-01-28,completed,UPI,891.0
+250,242,2026-01-28,completed,UPI,4470.0
+251,243,2026-01-29,completed,UPI,40975.5
+252,244,2026-01-30,completed,Credit Card,1690.0
+253,245,2026-02-01,completed,Debit Card,3483.0
+254,246,2026-02-01,completed,Credit Card,7910.5
+255,247,2026-02-01,completed,UPI,11750.0
+256,248,2026-02-03,completed,Credit Card,9460.0
+257,249,2026-02-03,refunded,UPI,3190.0
+258,250,2026-02-04,completed,Debit Card,4954.5
+259,251,2026-02-07,completed,Credit Card,4233.0
+260,252,2026-02-08,completed,Net Banking,34990.0
+261,253,2026-02-08,completed,Cash on Delivery,34171.5
+262,254,2026-02-09,completed,Debit Card,13959.0
+263,255,2026-02-10,completed,UPI,22450.0
+264,256,2026-02-12,completed,Credit Card,2650.5
+265,257,2026-02-11,completed,Net Banking,4075.5
+266,258,2026-02-12,failed,Debit Card,18400.0
+267,259,2026-02-12,completed,Net Banking,5069.0
+268,260,2026-02-14,completed,UPI,6214.0
+269,261,2026-02-13,completed,UPI,6875.0
+270,262,2026-02-15,completed,Credit Card,4170.0
+271,263,2026-02-19,completed,UPI,1290.0
+272,264,2026-02-19,completed,Debit Card,7088.0
+273,265,2026-02-19,failed,Cash on Delivery,1779.0
+274,265,2026-02-19,completed,Debit Card,1779.0
+275,266,2026-02-23,completed,UPI,14491.0
+276,267,2026-02-26,completed,UPI,16931.5
+277,268,2026-02-27,completed,Credit Card,2840.5
+278,269,2026-02-28,completed,UPI,15517.0
+279,270,2026-02-27,completed,Credit Card,8603.0
+280,271,2026-03-02,completed,UPI,9093.55
+281,272,2026-03-03,completed,UPI,1380.0
+282,273,2026-03-03,refunded,Cash on Delivery,2376.5
+283,274,2026-03-03,completed,UPI,5694.15
+284,275,2026-03-04,completed,Net Banking,1962.45
+285,276,2026-03-05,completed,Debit Card,8235.0
+286,277,2026-03-09,completed,Net Banking,62990.0
+287,278,2026-03-09,failed,Credit Card,5202.0
+288,278,2026-03-09,completed,Net Banking,5202.0
+289,279,2026-03-09,failed,Debit Card,6980.0
+290,279,2026-03-09,completed,Credit Card,6980.0
+291,280,2026-03-10,completed,Cash on Delivery,62990.0
+292,281,2026-03-11,refunded,Credit Card,9960.0
+293,282,2026-03-12,failed,Credit Card,3780.0
+294,283,2026-03-14,completed,UPI,3591.0
+295,284,2026-03-14,failed,Net Banking,1436.5
+296,285,2026-03-17,completed,UPI,8315.5
+297,286,2026-03-17,refunded,Cash on Delivery,3585.6
+298,287,2026-03-17,completed,UPI,18770.0
+299,288,2026-03-18,completed,UPI,1605.5
+300,289,2026-03-18,completed,UPI,13177.6
+301,290,2026-03-19,completed,UPI,8578.0
+302,291,2026-03-20,completed,Credit Card,2490.0
+303,292,2026-03-23,completed,Net Banking,7149.3
+304,293,2026-03-24,completed,UPI,560.5
+305,294,2026-03-24,completed,Net Banking,3720.65
+306,295,2026-03-25,completed,Cash on Delivery,8370.0
+307,296,2026-03-26,completed,UPI,1700.5
+308,297,2026-03-27,completed,Debit Card,4485.5
+309,298,2026-03-29,completed,Net Banking,4639.0
+310,299,2026-03-30,completed,Cash on Delivery,4980.0
+311,300,2026-03-30,completed,UPI,11113.0
+312,301,2026-03-31,completed,UPI,22431.0
+313,302,2026-04-01,completed,Cash on Delivery,9103.0
+314,303,2026-04-03,failed,UPI,1698.0
+315,303,2026-04-04,completed,Credit Card,1698.0
+316,304,2026-04-03,completed,Debit Card,9584.0
+317,305,2026-04-04,refunded,Debit Card,2580.0
+318,306,2026-04-05,completed,Credit Card,65526.5
+319,307,2026-04-06,completed,Credit Card,7514.0
+320,308,2026-04-06,completed,Credit Card,56691.0
+321,309,2026-04-07,completed,UPI,10576.5
+322,310,2026-04-07,completed,Credit Card,5074.05
+323,311,2026-04-07,completed,UPI,3399.05
+324,312,2026-04-07,failed,Credit Card,11560.0
+325,313,2026-04-07,completed,Credit Card,1795.5
+326,314,2026-04-09,completed,Cash on Delivery,370.5
+327,315,2026-04-13,completed,Debit Card,382.5
+328,316,2026-04-16,completed,Credit Card,4260.0
+329,317,2026-04-15,completed,UPI,7002.0
+330,318,2026-04-16,refunded,Cash on Delivery,11856.5
+331,319,2026-04-17,completed,UPI,10530.5
+332,320,2026-04-20,completed,Debit Card,4130.5
+333,321,2026-04-20,completed,UPI,4435.0
+334,322,2026-04-22,completed,UPI,4333.0
+335,323,2026-04-21,completed,UPI,4207.5
+336,324,2026-04-23,completed,Debit Card,9106.0
+337,325,2026-04-25,completed,Cash on Delivery,501.5
+338,326,2026-04-25,failed,Credit Card,1880.0
+339,327,2026-04-27,refunded,Debit Card,1808.7
+340,328,2026-04-28,completed,Credit Card,6572.0
+341,329,2026-04-30,completed,Credit Card,5070.0
+342,330,2026-04-29,completed,UPI,8865.0
+343,331,2026-04-30,completed,Debit Card,17060.0
+344,332,2026-04-30,completed,UPI,5402.0
+345,333,2026-05-01,completed,Credit Card,5780.0
+346,334,2026-05-02,completed,UPI,66779.0
+347,335,2026-05-03,failed,UPI,1290.0
+348,335,2026-05-04,completed,Credit Card,1290.0
+349,336,2026-05-05,completed,Debit Card,6004.75
+350,337,2026-05-05,completed,Cash on Delivery,5690.5
+351,338,2026-05-05,completed,UPI,2890.0
+352,339,2026-05-05,completed,UPI,75860.0
+353,340,2026-05-06,completed,Credit Card,23456.4
+354,341,2026-05-07,completed,Credit Card,2490.0
+355,342,2026-05-07,completed,Cash on Delivery,5671.0
+356,343,2026-05-07,completed,Credit Card,3589.0
+357,344,2026-05-08,completed,Cash on Delivery,6760.0
+358,345,2026-05-10,completed,Cash on Delivery,8684.15
+359,346,2026-05-11,refunded,UPI,4075.5
+360,347,2026-05-12,refunded,UPI,6877.0
+361,348,2026-05-12,refunded,Credit Card,4980.0
+362,349,2026-05-13,completed,Debit Card,23910.0
+363,350,2026-05-13,completed,Cash on Delivery,3784.5
+364,351,2026-05-15,completed,Debit Card,1096.5
+365,352,2026-05-15,completed,UPI,5301.0
+366,353,2026-05-17,completed,Debit Card,1290.0
+367,354,2026-05-18,completed,Debit Card,18990.0
+368,355,2026-05-19,completed,UPI,990.0
+369,356,2026-05-20,pending,Debit Card,3861.0
+370,357,2026-05-21,completed,UPI,2141.0
+371,358,2026-05-20,completed,UPI,2277.15
+372,359,2026-05-22,completed,UPI,998.0
+373,360,2026-05-23,failed,Credit Card,2760.0
+374,360,2026-05-23,completed,Debit Card,2760.0
+375,361,2026-05-25,completed,Cash on Delivery,1789.0
+376,362,2026-05-26,completed,UPI,11771.0
+377,363,2026-05-26,failed,Debit Card,7994.15
+378,364,2026-05-26,failed,Net Banking,5102.5
+379,365,2026-05-28,completed,Credit Card,65949.0
+380,366,2026-05-30,completed,Credit Card,12293.0
+381,367,2026-05-30,completed,Cash on Delivery,6740.5
+382,368,2026-05-30,refunded,Cash on Delivery,1881.0
+383,369,2026-05-31,completed,Debit Card,42369.0
+384,370,2026-06-04,completed,Credit Card,2961.0
+385,371,2026-06-04,completed,Cash on Delivery,5951.5
+386,372,2026-06-04,completed,UPI,5037.5
+387,373,2026-06-05,completed,UPI,6697.0
+388,374,2026-06-06,completed,UPI,9954.5
+389,375,2026-06-06,completed,Credit Card,890.0
+390,376,2026-06-07,completed,Net Banking,1521.5
+391,377,2026-06-07,failed,UPI,6380.0
+392,378,2026-06-07,completed,Net Banking,4135.5
+393,379,2026-06-08,completed,Credit Card,990.0
+394,380,2026-06-09,completed,Cash on Delivery,8580.0
+395,381,2026-06-10,completed,UPI,6041.0
+396,382,2026-06-10,completed,UPI,5791.0
+397,383,2026-06-11,completed,UPI,10311.5
+398,384,2026-06-11,completed,Credit Card,34181.5
+399,385,2026-06-12,failed,UPI,2790.0
+400,386,2026-06-12,completed,Net Banking,1779.0
+401,387,2026-06-14,failed,Debit Card,3277.5
+402,388,2026-06-16,completed,Credit Card,12861.0
+403,389,2026-06-16,failed,UPI,399.0
+404,390,2026-06-16,completed,Credit Card,4309.5
+405,391,2026-06-17,completed,Credit Card,3190.0
+406,392,2026-06-17,completed,Net Banking,2889.0
+407,393,2026-06-18,completed,Credit Card,9492.0
+408,394,2026-06-20,completed,Debit Card,4021.0
+409,395,2026-06-21,completed,UPI,1980.0
+410,396,2026-06-21,failed,UPI,1690.0
+411,397,2026-06-25,completed,UPI,18864.0
+412,398,2026-06-26,completed,Net Banking,4816.5
+413,399,2026-06-27,completed,Cash on Delivery,5990.0
+414,400,2026-06-28,pending,Credit Card,3562.0
+415,401,2026-06-28,refunded,Debit Card,6180.0
+416,402,2026-07-01,completed,Cash on Delivery,4234.5
+417,403,2026-07-02,failed,UPI,8042.0
+418,404,2026-07-02,failed,Credit Card,17600.0
+419,405,2026-07-03,completed,UPI,5775.0
+420,406,2026-07-03,completed,UPI,3239.1
+421,407,2026-07-05,completed,UPI,621.0
+422,408,2026-07-05,completed,Credit Card,4374.0
+423,409,2026-07-06,completed,UPI,5553.0
+424,410,2026-07-07,pending,Debit Card,1130.5
+425,411,2026-07-09,completed,Cash on Delivery,34990.0
+426,412,2026-07-09,completed,Cash on Delivery,13571.3
+427,413,2026-07-10,failed,UPI,4090.0
+428,413,2026-07-10,completed,UPI,4090.0
+429,414,2026-07-10,completed,Credit Card,3290.0
+430,415,2026-07-10,completed,UPI,7312.0
+431,416,2026-07-11,completed,UPI,62990.0
+432,417,2026-07-13,refunded,UPI,2088.0
+433,418,2026-07-14,completed,UPI,655.5
+434,419,2026-07-14,completed,Cash on Delivery,1598.0
+435,420,2026-07-16,completed,UPI,3288.0
+436,421,2026-07-17,completed,Cash on Delivery,10744.0
+437,422,2026-07-18,completed,Credit Card,1290.0
+438,423,2026-07-18,completed,Credit Card,12250.0
+439,424,2026-07-19,completed,Credit Card,15381.0
+440,425,2026-07-19,failed,UPI,3290.0
+441,425,2026-07-19,completed,Credit Card,3290.0
+442,426,2026-07-20,completed,UPI,2240.1
+443,427,2026-07-21,completed,UPI,790.0
+444,428,2026-07-21,completed,Debit Card,6571.0
+445,429,2026-07-24,completed,UPI,390.0
+446,430,2026-07-23,completed,Credit Card,12457.0
+447,431,2026-07-24,completed,Net Banking,7022.5
+448,432,2026-07-25,refunded,Net Banking,1138.1
+449,433,2026-07-25,completed,Cash on Delivery,41470.0
+450,434,2026-07-26,completed,Net Banking,20950.0
+451,435,2026-07-26,completed,Debit Card,7280.0
+452,436,2026-07-28,failed,Credit Card,5122.0
+453,436,2026-07-28,completed,UPI,5122.0
+454,437,2026-08-01,completed,UPI,5301.0
+455,438,2026-08-01,completed,UPI,890.0
+456,439,2026-08-01,completed,UPI,13150.0
+457,440,2026-08-02,completed,Credit Card,8480.0
+458,441,2026-08-02,completed,UPI,4530.5
+459,442,2026-08-02,completed,Debit Card,3997.5
+460,443,2026-08-03,refunded,UPI,1290.0
+461,444,2026-08-03,pending,UPI,6984.0
+462,445,2026-08-03,completed,Debit Card,15379.0
+463,446,2026-08-04,completed,Debit Card,990.0
+464,447,2026-08-07,completed,Credit Card,1341.0
+465,448,2026-08-07,completed,Debit Card,30879.0
+466,449,2026-08-08,refunded,UPI,6580.0
+467,450,2026-08-10,completed,Credit Card,2689.0
+468,451,2026-08-10,completed,UPI,10647.1
+469,452,2026-08-10,completed,UPI,2029.1
+470,453,2026-08-10,completed,Credit Card,5731.0
+471,454,2026-08-14,completed,Credit Card,7782.0
+472,455,2026-08-14,failed,UPI,62990.0
+473,455,2026-08-15,completed,UPI,62990.0
+474,456,2026-08-15,completed,Net Banking,6892.0
+475,457,2026-08-16,completed,UPI,8906.5
+476,458,2026-08-15,pending,Debit Card,2990.0
+477,459,2026-08-15,completed,Credit Card,6554.0
+478,460,2026-08-17,completed,Debit Card,3830.5
+479,461,2026-08-19,completed,Debit Card,4941.0
+480,462,2026-08-20,completed,UPI,18691.0
+481,463,2026-08-22,completed,UPI,13421.0
+482,464,2026-08-23,completed,Debit Card,4180.0
+483,465,2026-08-26,completed,Net Banking,1701.0
+484,466,2026-08-27,failed,Credit Card,4801.0
+485,466,2026-08-27,completed,UPI,4801.0
+486,467,2026-08-29,completed,Cash on Delivery,7470.0
+487,468,2026-08-28,completed,Cash on Delivery,3490.0
+488,469,2026-08-28,completed,Net Banking,68602.0
+489,470,2026-09-01,completed,Credit Card,2470.0
+490,471,2026-09-02,completed,Cash on Delivery,3859.05
+491,472,2026-09-02,failed,Debit Card,23647.0
+492,472,2026-09-02,completed,UPI,23647.0
+493,473,2026-09-03,failed,UPI,7002.0
+494,474,2026-09-04,completed,Cash on Delivery,2490.0
+495,475,2026-09-04,completed,Cash on Delivery,1290.0
+496,476,2026-09-05,completed,UPI,6386.0
+497,477,2026-09-05,completed,UPI,5360.0
+498,478,2026-09-07,completed,Cash on Delivery,5206.6
+499,479,2026-09-07,completed,UPI,2790.0
+500,480,2026-09-08,failed,Cash on Delivery,5580.0
+501,481,2026-09-08,completed,Debit Card,655.5
+502,482,2026-09-08,completed,Cash on Delivery,952.0
+503,483,2026-09-09,refunded,Debit Card,12286.5
+504,484,2026-09-10,completed,UPI,1690.0
+505,485,2026-09-10,failed,Debit Card,7458.5
+506,485,2026-09-10,completed,UPI,7458.5
+507,486,2026-09-10,completed,Cash on Delivery,6105.5
+508,487,2026-09-11,failed,UPI,10279.5
+509,488,2026-09-13,completed,Debit Card,2135.7
+510,489,2026-09-14,completed,UPI,29741.5
+511,490,2026-09-13,completed,Net Banking,2490.0
+512,491,2026-09-15,completed,Cash on Delivery,3780.0
+513,492,2026-09-15,completed,Net Banking,3492.0
+514,493,2026-09-15,completed,UPI,799.0
+515,494,2026-09-19,completed,Debit Card,27628.3
+516,495,2026-09-19,completed,Net Banking,1795.5
+517,496,2026-09-18,refunded,Debit Card,1154.5
+518,497,2026-09-19,completed,UPI,599.0
+519,498,2026-09-19,completed,UPI,8125.5
+520,499,2026-09-20,completed,UPI,998.0
+521,500,2026-09-20,completed,Net Banking,8161.0
+522,501,2026-09-20,failed,Credit Card,17130.0
+523,501,2026-09-20,completed,UPI,17130.0
+524,502,2026-09-21,completed,UPI,12960.0
+525,503,2026-09-21,completed,Credit Card,3809.2
+526,504,2026-09-21,completed,UPI,4680.0
+527,505,2026-09-22,completed,UPI,32146.5
+528,506,2026-09-23,completed,Credit Card,1790.0
+529,507,2026-09-23,completed,UPI,37786.5
+530,508,2026-09-24,completed,Debit Card,3520.5
+531,509,2026-09-26,completed,UPI,3042.0
+532,510,2026-09-26,failed,UPI,8880.5
+533,510,2026-09-26,completed,Debit Card,8880.5
+534,511,2026-09-26,failed,UPI,5370.0
+535,512,2026-09-27,completed,Net Banking,2570.0
+536,513,2026-09-27,failed,Debit Card,6960.0
+537,513,2026-09-27,completed,Cash on Delivery,6960.0
+538,514,2026-09-28,completed,UPI,8450.0
+539,515,2026-09-29,completed,UPI,63271.0
+540,516,2026-09-29,completed,Credit Card,34990.0
+541,517,2026-10-01,completed,Credit Card,1380.0
+542,518,2026-10-02,completed,Credit Card,3290.0
+543,519,2026-10-02,completed,Debit Card,2888.0
+544,520,2026-10-02,failed,Credit Card,9320.0
+545,521,2026-10-03,completed,Cash on Delivery,5980.0
+546,522,2026-10-03,completed,UPI,4180.0
+547,523,2026-10-04,completed,Credit Card,3042.0
+548,524,2026-10-04,completed,UPI,2241.0
+549,525,2026-10-04,failed,UPI,2851.0
+550,526,2026-10-05,completed,UPI,1690.0
+551,527,2026-10-05,completed,UPI,1996.0
+552,528,2026-10-06,completed,UPI,3490.0
+553,529,2026-10-08,completed,Debit Card,450.0
+554,530,2026-10-07,completed,Net Banking,7571.5
+555,531,2026-10-07,completed,UPI,1606.5
+556,532,2026-10-07,completed,UPI,8172.0
+557,533,2026-10-08,completed,UPI,11990.0
+558,534,2026-10-08,failed,Net Banking,14177.0
+559,534,2026-10-08,completed,UPI,14177.0
+560,535,2026-10-09,completed,Credit Card,6480.0
+561,536,2026-10-11,completed,Credit Card,26485.5
+562,537,2026-10-11,completed,Debit Card,2642.0
+563,538,2026-10-12,failed,Credit Card,3780.0
+564,539,2026-10-12,completed,UPI,30240.5
+565,540,2026-10-13,completed,UPI,632.0
+566,541,2026-10-14,completed,UPI,4970.0
+567,542,2026-10-16,completed,UPI,2511.0
+568,543,2026-10-15,completed,Cash on Delivery,1190.0
+569,544,2026-10-15,completed,Net Banking,5280.0
+570,545,2026-10-16,failed,Net Banking,10237.5
+571,545,2026-10-16,completed,UPI,10237.5
+572,546,2026-10-16,refunded,UPI,12250.0
+573,547,2026-10-17,completed,Debit Card,40388.3
+574,548,2026-10-17,completed,Cash on Delivery,7886.0
+575,549,2026-10-18,completed,UPI,3390.5
+576,550,2026-10-17,failed,Net Banking,18243.0
+577,550,2026-10-17,completed,UPI,18243.0
+578,551,2026-10-18,completed,Cash on Delivery,2790.0
+579,552,2026-10-19,completed,Cash on Delivery,10905.5
+580,553,2026-10-20,refunded,Cash on Delivery,5584.0
+581,554,2026-10-21,completed,Credit Card,990.0
+582,555,2026-10-22,completed,Net Banking,4651.0
+583,556,2026-10-22,completed,Cash on Delivery,18128.5
+584,557,2026-10-24,completed,Net Banking,1350.0
+585,558,2026-10-25,failed,Credit Card,9170.5
+586,559,2026-10-26,failed,Cash on Delivery,30574.5
+587,560,2026-10-26,completed,Net Banking,8580.0
+588,561,2026-10-26,completed,Net Banking,1890.0
+589,562,2026-10-27,failed,Debit Card,4482.0
+590,563,2026-10-28,completed,UPI,9638.0
+591,564,2026-10-29,completed,UPI,3190.0
+592,565,2026-10-30,pending,UPI,1596.0
+593,566,2026-10-30,failed,Cash on Delivery,10780.0
+594,566,2026-10-30,completed,Debit Card,10780.0
+595,567,2026-10-31,completed,Debit Card,5712.5
+596,568,2026-10-31,completed,UPI,4270.0
+597,569,2026-10-31,completed,UPI,9263.0
+598,570,2026-10-31,completed,UPI,2070.0
+599,571,2026-11-01,completed,UPI,72560.0
+600,572,2026-11-01,failed,Cash on Delivery,3673.0
+601,573,2026-11-02,refunded,Debit Card,2365.5
+602,574,2026-11-03,failed,Cash on Delivery,499.0
+603,575,2026-11-03,completed,Credit Card,64519.5
+604,576,2026-11-05,completed,UPI,4450.0
+605,577,2026-11-04,completed,Credit Card,3636.5
+606,578,2026-11-05,refunded,Credit Card,780.0
+607,579,2026-11-05,completed,Debit Card,7025.3
+608,580,2026-11-05,completed,UPI,1691.0
+609,581,2026-11-07,completed,Credit Card,59840.5
+610,582,2026-11-07,completed,Net Banking,6125.5
+611,583,2026-11-08,completed,Net Banking,19980.0
+612,584,2026-11-07,completed,Debit Card,6970.0
+613,585,2026-11-08,failed,Credit Card,12370.0
+614,586,2026-11-08,completed,Debit Card,2790.0
+615,587,2026-11-08,completed,Net Banking,34990.0
+616,588,2026-11-08,refunded,UPI,13236.5
+617,589,2026-11-10,completed,Credit Card,2380.0
+618,590,2026-11-09,refunded,Credit Card,11160.0
+619,591,2026-11-09,refunded,Credit Card,29741.5
+620,592,2026-11-09,completed,Debit Card,3290.0
+621,593,2026-11-09,completed,Debit Card,14235.0
+622,594,2026-11-10,completed,Net Banking,799.0
+623,595,2026-11-10,completed,Debit Card,10530.0
+624,596,2026-11-10,failed,UPI,26201.0
+625,597,2026-11-11,completed,UPI,3202.0
+626,598,2026-11-12,completed,Credit Card,4580.0
+627,599,2026-11-12,completed,Cash on Delivery,9640.0
+628,600,2026-11-11,completed,UPI,1281.0
+629,601,2026-11-11,completed,Net Banking,30958.0
+630,602,2026-11-11,completed,Cash on Delivery,5059.0
+631,603,2026-11-11,completed,Credit Card,9882.0
+632,604,2026-11-12,completed,Debit Card,4980.0
+633,605,2026-11-12,failed,Cash on Delivery,4843.5
+634,606,2026-11-12,completed,Credit Card,3315.5
+635,607,2026-11-12,completed,Credit Card,690.0
+636,608,2026-11-13,completed,UPI,3670.0
+637,609,2026-11-12,completed,UPI,7030.5
+638,610,2026-11-13,failed,Debit Card,21561.0
+639,611,2026-11-16,completed,UPI,9740.0
+640,612,2026-11-15,completed,UPI,4497.0
+641,613,2026-11-15,completed,UPI,9414.0
+642,614,2026-11-16,failed,Credit Card,40742.0
+643,615,2026-11-17,completed,UPI,6279.0
+644,616,2026-11-18,completed,Debit Card,11376.0
+645,617,2026-11-19,completed,UPI,4756.5
+646,618,2026-11-18,completed,Net Banking,3940.0
+647,619,2026-11-18,completed,UPI,5779.0
+648,620,2026-11-19,completed,Cash on Delivery,10760.0
+649,621,2026-11-20,completed,UPI,6012.0
+650,622,2026-11-19,completed,Credit Card,60271.0
+651,623,2026-11-20,completed,UPI,1880.0
+652,624,2026-11-21,pending,Cash on Delivery,4562.0
+653,625,2026-11-21,completed,Credit Card,3916.5
+654,626,2026-11-22,pending,UPI,8964.0
+655,627,2026-11-23,failed,UPI,6251.0
+656,627,2026-11-23,completed,UPI,6251.0
+657,628,2026-11-24,completed,UPI,6254.05
+658,629,2026-11-24,completed,Credit Card,5573.5
+659,630,2026-11-25,pending,UPI,6580.0
+660,631,2026-11-26,failed,Cash on Delivery,2890.0
+661,631,2026-11-26,completed,Net Banking,2890.0
+662,632,2026-11-26,completed,Credit Card,17681.0
+663,633,2026-11-26,completed,UPI,1290.0
+664,634,2026-11-28,completed,Debit Card,7804.0
+665,635,2026-11-28,completed,Credit Card,1606.5
+666,636,2026-11-28,completed,Net Banking,15550.0
+667,637,2026-11-28,failed,Cash on Delivery,10204.5
+668,637,2026-11-28,completed,Cash on Delivery,10204.5
+669,638,2026-11-29,pending,UPI,1790.0
+670,639,2026-11-29,pending,Cash on Delivery,2460.0
+671,640,2026-11-29,pending,Net Banking,8897.5
+672,641,2026-11-30,pending,Debit Card,10450.0

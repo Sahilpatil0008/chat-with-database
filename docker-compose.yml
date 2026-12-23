@@ -1,0 +1,53 @@
+# docker compose up --build   (set the two POSTGRES_* passwords in .env first)
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: bi_owner
+      POSTGRES_PASSWORD: ${POSTGRES_OWNER_PASSWORD:?set POSTGRES_OWNER_PASSWORD in .env}
+      POSTGRES_DB: business_analytics
+    volumes: [db_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bi_owner -d business_analytics"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Creates tables, sample data and the read-only role, then exits. Safe to rerun.
+  seed:
+    build: .
+    image: chat-with-database
+    command: ["python", "-m", "app.database.seed"]
+    environment:
+      DATABASE_URL: postgresql://bi_owner:${POSTGRES_OWNER_PASSWORD}@db:5432/business_analytics
+      READONLY_DATABASE_URL: &readonly_url postgresql://bi_readonly:${POSTGRES_READONLY_PASSWORD:?set POSTGRES_READONLY_PASSWORD in .env}@db:5432/business_analytics
+      RESTRICTED_COLUMNS: ${RESTRICTED_COLUMNS:-customers.email}
+    depends_on:
+      db: {condition: service_healthy}
+
+  # Never receives the owner password.
+  app:
+    image: chat-with-database
+    environment:
+      READONLY_DATABASE_URL: *readonly_url
+      SQL_ENGINE: ${SQL_ENGINE:-auto}
+      MODEL_USE_GPU: ${MODEL_USE_GPU:-true}
+      MODEL_THREADS: ${MODEL_THREADS:-0}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-auto}
+      TOP_K_SCHEMA: ${TOP_K_SCHEMA:-5}
+      TOP_K_EXAMPLES: ${TOP_K_EXAMPLES:-3}
+      MAX_ROWS: ${MAX_ROWS:-1000}
+      QUERY_TIMEOUT_SECONDS: ${QUERY_TIMEOUT_SECONDS:-10}
+      MAX_RETRIES: ${MAX_RETRIES:-3}
+      RESTRICTED_COLUMNS: ${RESTRICTED_COLUMNS:-customers.email}
+      REFERENCE_DATE: ${REFERENCE_DATE:-}
+      CURRENCY_SYMBOL: ${CURRENCY_SYMBOL:-₹}
+    ports: ["127.0.0.1:8501:8501"]
+    volumes: [app_data:/srv/data]
+    restart: unless-stopped
+    depends_on:
+      seed: {condition: service_completed_successfully}
+
+volumes:
+  db_data:
+  app_data:

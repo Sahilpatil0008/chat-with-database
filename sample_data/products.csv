@@ -1,0 +1,39 @@
+product_id,product_name,category_id,price,cost,stock_quantity,created_at
+1,Aurora Laptop 14,1,62990,49132,397,2025-03-12
+2,Nova Smartphone X,1,34990,25893,0,2025-04-23
+3,Vertex 27in Monitor,1,18990,13293,178,2024-11-25
+4,Pulse Wireless Earbuds,1,3490,1815,161,2025-04-06
+5,Echo Bluetooth Speaker,1,2790,1395,379,2025-02-25
+6,Orbit Fast Charger,1,1290,542,167,2025-05-22
+7,Drift Ergonomic Chair,2,11990,7194,347,2025-02-06
+8,Terra Dinner Set,2,3290,1579,58,2025-01-22
+9,Lumen Desk Lamp,2,1890,832,183,2024-11-10
+10,Brew Coffee Maker,2,5490,3074,0,2025-01-07
+11,Breeze Air Purifier,2,9990,6294,45,2024-09-01
+12,Oak Bookshelf,2,7490,4344,300,2025-05-09
+13,Atlas Backpack,3,2490,1071,45,2025-02-09
+14,Meridian Wool Coat,3,5990,2815,210,2024-12-06
+15,Stride Running Shoes,3,4290,2102,111,2025-02-16
+16,Indigo Denim Jacket,3,3190,1436,41,2025-02-01
+17,Cotton Kurta Set,3,1790,716,110,2024-11-27
+18,Glow Vitamin C Serum,4,890,276,55,2025-01-10
+19,Silk Hair Mask,4,690,207,309,2024-12-14
+20,Clay Face Cleanser,4,450,126,148,2024-08-06
+21,Sun Shield SPF 50,4,590,195,74,2025-04-18
+22,Rose Body Lotion,4,390,113,327,2025-01-02
+23,Apex Yoga Mat,5,1290,490,237,2024-08-20
+24,Titan Resistance Bands,5,890,303,173,2025-03-19
+25,Hydra Steel Bottle,5,790,284,153,2025-05-01
+26,Iron Dumbbell Pair,5,2990,1645,383,2024-11-16
+27,Sprint Skipping Rope,5,390,117,35,2024-08-14
+28,Data Stories,6,599,270,245,2024-08-12
+29,The Quiet Market,6,399,168,111,2024-10-22
+30,Learning SQL by Example,6,799,376,371,2025-02-18
+31,Habits That Scale,6,499,220,268,2025-03-07
+32,Galaxy Puzzle 1000,7,990,386,0,2025-03-31
+33,Strategy Board Game,7,1690,693,221,2025-01-24
+34,Wooden Train Set,7,1490,641,47,2025-05-20
+35,Robot Building Kit,7,2890,1445,367,2025-04-20
+36,Terracotta Planter,8,690,276,380,2024-10-29
+37,Pruning Shears,8,550,209,252,2025-03-08
+38,Solar Path Light,8,1190,547,142,2025-02-03

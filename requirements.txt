@@ -1,0 +1,12 @@
+sqlalchemy>=2.0.36,<2.1
+psycopg[binary]>=3.2,<4
+pydantic>=2.9,<3
+pydantic-settings>=2.6,<3
+nobodywho>=6,<7  # runs the trained model in-process (llama.cpp)
+chromadb>=1.0,<2
+tokenizers<1  # chromadb 1.x local embeddings use an API removed in tokenizers 1.0
+sqlglot>=26,<31
+streamlit>=1.42,<2
+plotly>=5.24,<7
+pandas>=2.2,<3
+pytest>=8.3,<10

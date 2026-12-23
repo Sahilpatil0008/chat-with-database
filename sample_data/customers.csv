@@ -1,0 +1,131 @@
+customer_id,first_name,last_name,email,city,state,country,registration_date,customer_segment
+1,Sara,Mehta,sara.mehta1@example.com,Bengaluru,Karnataka,India,2026-02-23,Consumer
+2,Nikhil,Shah,nikhil.shah2@example.com,New Delhi,Delhi,India,2025-07-19,Corporate
+3,Ishaan,Joshi,ishaan.joshi3@example.com,Pune,Maharashtra,India,2025-07-13,Consumer
+4,Bhavna,Khan,bhavna.khan4@example.com,Mumbai,Maharashtra,India,2025-11-26,Corporate
+5,Tanvi,Kapoor,tanvi.kapoor5@example.com,Singapore,Singapore,Singapore,2025-11-02,Corporate
+6,Mohit,Nair,mohit.nair6@example.com,Pune,Maharashtra,India,2025-03-27,Consumer
+7,Ishaan,Pillai,ishaan.pillai7@example.com,Mumbai,Maharashtra,India,2025-03-24,Consumer
+8,Isha,Mehta,isha.mehta8@example.com,Dubai,Dubai,United Arab Emirates,2026-05-26,Corporate
+9,Arjun,Nair,arjun.nair9@example.com,Pune,Maharashtra,India,2025-05-03,Small Business
+10,Lakshmi,Desai,lakshmi.desai10@example.com,Pune,Maharashtra,India,2025-02-13,Corporate
+11,Farhan,Desai,farhan.desai11@example.com,Mumbai,Maharashtra,India,2025-11-16,Consumer
+12,Pranav,Verma,pranav.verma12@example.com,Pune,Maharashtra,India,2025-04-26,Consumer
+13,Lakshmi,Mishra,lakshmi.mishra13@example.com,Bengaluru,Karnataka,India,2026-07-26,Consumer
+14,Pranav,Rao,pranav.rao14@example.com,Bengaluru,Karnataka,India,2025-03-02,Consumer
+15,Aditi,Khan,aditi.khan15@example.com,Jaipur,Rajasthan,India,2025-03-19,Consumer
+16,Saanvi,Kumar,saanvi.kumar16@example.com,Mumbai,Maharashtra,India,2025-08-04,Consumer
+17,Meera,Nair,meera.nair17@example.com,Pune,Maharashtra,India,2026-02-20,Consumer
+18,Aditi,Reddy,aditi.reddy18@example.com,New Delhi,Delhi,India,2025-12-14,Consumer
+19,Meera,Trivedi,meera.trivedi19@example.com,New Delhi,Delhi,India,2025-05-16,Consumer
+20,Lakshmi,Kulkarni,lakshmi.kulkarni20@example.com,Mumbai,Maharashtra,India,2026-09-21,Corporate
+21,Siddharth,Menon,siddharth.menon21@example.com,New Delhi,Delhi,India,2025-12-16,Consumer
+22,Saanvi,Menon,saanvi.menon22@example.com,Hyderabad,Telangana,India,2026-06-26,Consumer
+23,Sameer,Sharma,sameer.sharma23@example.com,Pune,Maharashtra,India,2026-02-08,Corporate
+24,Saanvi,Mehta,saanvi.mehta24@example.com,Chennai,Tamil Nadu,India,2026-05-01,Consumer
+25,Sara,Chopra,sara.chopra25@example.com,Ahmedabad,Gujarat,India,2025-04-14,Consumer
+26,Sneha,Chopra,sneha.chopra26@example.com,Kolkata,West Bengal,India,2025-04-07,Consumer
+27,Pranav,Trivedi,pranav.trivedi27@example.com,Hyderabad,Telangana,India,2025-03-17,Corporate
+28,Shreya,Thomas,shreya.thomas28@example.com,Bengaluru,Karnataka,India,2025-12-01,Corporate
+29,Riya,Nair,riya.nair29@example.com,Ahmedabad,Gujarat,India,2026-08-27,Corporate
+30,Chirag,Mishra,chirag.mishra30@example.com,Mumbai,Maharashtra,India,2026-01-07,Small Business
+31,Siddharth,Khan,siddharth.khan31@example.com,Bengaluru,Karnataka,India,2026-01-15,Consumer
+32,Yash,Kapoor,yash.kapoor32@example.com,Bengaluru,Karnataka,India,2026-01-01,Consumer
+33,Naina,Trivedi,naina.trivedi33@example.com,Hyderabad,Telangana,India,2025-02-23,Corporate
+34,Saanvi,Agarwal,saanvi.agarwal34@example.com,Ahmedabad,Gujarat,India,2026-05-06,Consumer
+35,Rohan,Nair,rohan.nair35@example.com,Bengaluru,Karnataka,India,2026-07-19,Small Business
+36,Vikram,Singh,vikram.singh36@example.com,Kolkata,West Bengal,India,2025-07-11,Consumer
+37,Rahul,Iyer,rahul.iyer37@example.com,Mumbai,Maharashtra,India,2026-04-08,Consumer
+38,Nikhil,Agarwal,nikhil.agarwal38@example.com,Jaipur,Rajasthan,India,2025-09-05,Consumer
+39,Saanvi,Gupta,saanvi.gupta39@example.com,Bengaluru,Karnataka,India,2026-09-06,Corporate
+40,Yash,Mishra,yash.mishra40@example.com,Mumbai,Maharashtra,India,2025-10-26,Consumer
+41,Aarav,Iyer,aarav.iyer41@example.com,Hyderabad,Telangana,India,2025-09-09,Consumer
+42,Sameer,Iyer,sameer.iyer42@example.com,Chennai,Tamil Nadu,India,2025-05-14,Consumer
+43,Zoya,Das,zoya.das43@example.com,Pune,Maharashtra,India,2026-03-01,Consumer
+44,Nikhil,Rao,nikhil.rao44@example.com,Jaipur,Rajasthan,India,2026-04-19,Consumer
+45,Mohit,Trivedi,mohit.trivedi45@example.com,Chennai,Tamil Nadu,India,2025-11-11,Small Business
+46,Siddharth,Pillai,siddharth.pillai46@example.com,Singapore,Singapore,Singapore,2026-08-15,Consumer
+47,Vikram,Kapoor,vikram.kapoor47@example.com,New Delhi,Delhi,India,2025-04-01,Small Business
+48,Sneha,Kumar,sneha.kumar48@example.com,New Delhi,Delhi,India,2026-02-03,Consumer
+49,Neha,Mishra,neha.mishra49@example.com,Pune,Maharashtra,India,2025-09-26,Consumer
+50,Deepa,Ghosh,deepa.ghosh50@example.com,Pune,Maharashtra,India,2025-04-16,Consumer
+51,Shreya,Nair,shreya.nair51@example.com,Ahmedabad,Gujarat,India,2025-09-11,Small Business
+52,Pranav,Kulkarni,pranav.kulkarni52@example.com,Mysuru,Karnataka,India,2025-08-15,Small Business
+53,Varun,Gupta,varun.gupta53@example.com,Mumbai,Maharashtra,India,2025-08-26,Consumer
+54,Gauri,Menon,gauri.menon54@example.com,Dubai,Dubai,United Arab Emirates,2026-02-14,Consumer
+55,Pooja,Menon,pooja.menon55@example.com,Chennai,Tamil Nadu,India,2025-10-06,Consumer
+56,Ishaan,Mishra,ishaan.mishra56@example.com,Jaipur,Rajasthan,India,2025-03-16,Consumer
+57,Sara,Mishra,sara.mishra57@example.com,Ahmedabad,Gujarat,India,2025-05-10,Consumer
+58,Pooja,Verma,pooja.verma58@example.com,Hyderabad,Telangana,India,2026-08-27,Corporate
+59,Ishaan,Nair,ishaan.nair59@example.com,Chennai,Tamil Nadu,India,2026-07-11,Consumer
+60,Ananya,Gupta,ananya.gupta60@example.com,Pune,Maharashtra,India,2025-12-02,Consumer
+61,Neha,Fernandes,neha.fernandes61@example.com,Chennai,Tamil Nadu,India,2025-11-10,Consumer
+62,Nikhil,Gupta,nikhil.gupta62@example.com,Pune,Maharashtra,India,2025-08-31,Consumer
+63,Neha,Iyer,neha.iyer63@example.com,Bengaluru,Karnataka,India,2026-06-04,Small Business
+64,Farhan,Bose,farhan.bose64@example.com,Pune,Maharashtra,India,2025-03-04,Small Business
+65,Meera,Kulkarni,meera.kulkarni65@example.com,Pune,Maharashtra,India,2025-11-18,Consumer
+66,Chirag,Khan,chirag.khan66@example.com,Dubai,Dubai,United Arab Emirates,2025-07-01,Consumer
+67,Ishaan,Bose,ishaan.bose67@example.com,Mumbai,Maharashtra,India,2025-12-12,Corporate
+68,Karan,Rao,karan.rao68@example.com,Pune,Maharashtra,India,2026-06-21,Small Business
+69,Karan,Gupta,karan.gupta69@example.com,Bengaluru,Karnataka,India,2025-02-14,Consumer
+70,Siddharth,Joshi,siddharth.joshi70@example.com,Dubai,Dubai,United Arab Emirates,2026-04-04,Consumer
+71,Bhavna,Gupta,bhavna.gupta71@example.com,Dubai,Dubai,United Arab Emirates,2025-07-12,Consumer
+72,Ishaan,Chopra,ishaan.chopra72@example.com,Bengaluru,Karnataka,India,2026-08-28,Corporate
+73,Neha,Thomas,neha.thomas73@example.com,Hyderabad,Telangana,India,2026-08-02,Corporate
+74,Bhavna,Kulkarni,bhavna.kulkarni74@example.com,Ahmedabad,Gujarat,India,2025-02-06,Small Business
+75,Sneha,Mehta,sneha.mehta75@example.com,Singapore,Singapore,Singapore,2026-02-11,Small Business
+76,Sara,Ghosh,sara.ghosh76@example.com,Mysuru,Karnataka,India,2026-03-21,Corporate
+77,Ishaan,Menon,ishaan.menon77@example.com,Jaipur,Rajasthan,India,2025-11-13,Corporate
+78,Aditi,Menon,aditi.menon78@example.com,Pune,Maharashtra,India,2025-06-09,Consumer
+79,Isha,Nair,isha.nair79@example.com,Singapore,Singapore,Singapore,2025-03-21,Consumer
+80,Kavya,Nair,kavya.nair80@example.com,Chennai,Tamil Nadu,India,2026-09-05,Consumer
+81,Ananya,Saxena,ananya.saxena81@example.com,Dubai,Dubai,United Arab Emirates,2026-04-16,Consumer
+82,Yash,Sharma,yash.sharma82@example.com,Chennai,Tamil Nadu,India,2025-03-30,Consumer
+83,Siddharth,Das,siddharth.das83@example.com,New Delhi,Delhi,India,2025-09-23,Corporate
+84,Ishaan,Kumar,ishaan.kumar84@example.com,Mumbai,Maharashtra,India,2025-05-15,Consumer
+85,Saanvi,Khan,saanvi.khan85@example.com,Dubai,Dubai,United Arab Emirates,2025-11-13,Consumer
+86,Shreya,Bose,shreya.bose86@example.com,Mysuru,Karnataka,India,2026-02-17,Consumer
+87,Rohan,Iyer,rohan.iyer87@example.com,Chennai,Tamil Nadu,India,2025-02-02,Consumer
+88,Manish,Ghosh,manish.ghosh88@example.com,Mumbai,Maharashtra,India,2026-02-09,Consumer
+89,Siddharth,Shah,siddharth.shah89@example.com,Ahmedabad,Gujarat,India,2025-05-13,Consumer
+90,Rohan,Khan,rohan.khan90@example.com,Ahmedabad,Gujarat,India,2026-03-27,Consumer
+91,Kavya,Singh,kavya.singh91@example.com,Pune,Maharashtra,India,2025-12-16,Small Business
+92,Vikram,Agarwal,vikram.agarwal92@example.com,Chennai,Tamil Nadu,India,2025-10-05,Consumer
+93,Rahul,Pillai,rahul.pillai93@example.com,Dubai,Dubai,United Arab Emirates,2026-03-02,Consumer
+94,Ananya,Fernandes,ananya.fernandes94@example.com,New Delhi,Delhi,India,2025-06-22,Consumer
+95,Lakshmi,Nair,lakshmi.nair95@example.com,Mumbai,Maharashtra,India,2025-03-25,Consumer
+96,Yash,Ghosh,yash.ghosh96@example.com,Mysuru,Karnataka,India,2025-12-20,Consumer
+97,Riya,Joshi,riya.joshi97@example.com,Bengaluru,Karnataka,India,2026-01-20,Consumer
+98,Varun,Menon,varun.menon98@example.com,Bengaluru,Karnataka,India,2025-04-17,Consumer
+99,Neha,Jain,neha.jain99@example.com,Mysuru,Karnataka,India,2025-08-22,Consumer
+100,Yash,Das,yash.das100@example.com,New Delhi,Delhi,India,2025-03-14,Corporate
+101,Sneha,Bose,sneha.bose101@example.com,Bengaluru,Karnataka,India,2025-11-22,Small Business
+102,Aditi,Desai,aditi.desai102@example.com,Mumbai,Maharashtra,India,2025-07-07,Consumer
+103,Saanvi,Das,saanvi.das103@example.com,Kolkata,West Bengal,India,2026-06-08,Consumer
+104,Isha,Kulkarni,isha.kulkarni104@example.com,Bengaluru,Karnataka,India,2025-03-19,Corporate
+105,Yash,Rao,yash.rao105@example.com,Dubai,Dubai,United Arab Emirates,2025-12-10,Small Business
+106,Neha,Saxena,neha.saxena106@example.com,Pune,Maharashtra,India,2025-03-26,Consumer
+107,Rahul,Kulkarni,rahul.kulkarni107@example.com,New Delhi,Delhi,India,2025-05-27,Consumer
+108,Pranav,Menon,pranav.menon108@example.com,Hyderabad,Telangana,India,2025-10-20,Consumer
+109,Deepa,Mishra,deepa.mishra109@example.com,Pune,Maharashtra,India,2026-05-17,Consumer
+110,Isha,Gupta,isha.gupta110@example.com,Chennai,Tamil Nadu,India,2025-02-03,Corporate
+111,Harsh,Khan,harsh.khan111@example.com,Bengaluru,Karnataka,India,2025-10-08,Small Business
+112,Tanvi,Reddy,tanvi.reddy112@example.com,Mysuru,Karnataka,India,2025-04-20,Consumer
+113,Arjun,Agarwal,arjun.agarwal113@example.com,Chennai,Tamil Nadu,India,2025-04-26,Consumer
+114,Ishaan,Das,ishaan.das114@example.com,Ahmedabad,Gujarat,India,2025-09-27,Corporate
+115,Naina,Kumar,naina.kumar115@example.com,Mumbai,Maharashtra,India,2026-05-01,Small Business
+116,Priya,Agarwal,priya.agarwal116@example.com,Chennai,Tamil Nadu,India,2025-06-07,Consumer
+117,Rohan,Verma,rohan.verma117@example.com,Jaipur,Rajasthan,India,2025-08-28,Consumer
+118,Devansh,Verma,devansh.verma118@example.com,Mumbai,Maharashtra,India,2025-03-28,Consumer
+119,Rahul,Agarwal,rahul.agarwal119@example.com,Pune,Maharashtra,India,2026-04-08,Small Business
+120,Pooja,Bose,pooja.bose120@example.com,Pune,Maharashtra,India,2026-09-08,Consumer
+121,Meera,Rao,meera.rao121@example.com,Jaipur,Rajasthan,India,2025-03-31,Consumer
+122,Zoya,Fernandes,zoya.fernandes122@example.com,Chennai,Tamil Nadu,India,2026-08-22,Consumer
+123,Aarav,Mehta,aarav.mehta123@example.com,Mumbai,Maharashtra,India,2025-04-18,Small Business
+124,Mohit,Sharma,mohit.sharma124@example.com,New Delhi,Delhi,India,2026-07-14,Corporate
+125,Tanvi,Shah,tanvi.shah125@example.com,Mumbai,Maharashtra,India,2025-03-18,Small Business
+126,Riya,Pillai,riya.pillai126@example.com,Ahmedabad,Gujarat,India,2026-01-02,Corporate
+127,Siddharth,Chopra,siddharth.chopra127@example.com,Pune,Maharashtra,India,2026-09-15,Small Business
+128,Deepa,Bose,deepa.bose128@example.com,Hyderabad,Telangana,India,2025-11-24,Consumer
+129,Lakshmi,Mehta,lakshmi.mehta129@example.com,Mumbai,Maharashtra,India,2025-10-12,Consumer
+130,Gauri,Gupta,gauri.gupta130@example.com,Kolkata,West Bengal,India,2026-04-27,Consumer
