@@ -1,0 +1,255 @@
+question_id,question,category,difficulty,expected_answerability,predicted_answerability,answerability_correct,generated_sql,valid_sql,execution_match,result_accuracy,mismatch_reason,retries,db_time_ms,input_tokens,output_tokens,total_time_ms,engine
+H01,What did we earn in the first quarter of 2026?,filtering,medium,answerable,answerable,True,"SELECT
+  ROUND(SUM(o.total_amount), 2) AS revenue
+FROM orders AS o
+WHERE
+  o.order_status = 'completed'
+  AND o.order_date >= :start_date
+  AND o.order_date < :end_date",True,True,1.0,,0,2.85,0,0,237.1,built-in rules
+H02,Show me sales per state,aggregation,medium,answerable,answerable,True,"SELECT
+  c.state,
+  ROUND(SUM(o.total_amount), 2) AS revenue
+FROM orders AS o
+JOIN customers AS c
+  ON c.customer_id = o.customer_id
+WHERE
+  o.order_status = 'completed'
+GROUP BY
+  c.state
+ORDER BY
+  revenue DESC,
+  c.state
+LIMIT 1000",True,True,1.0,,0,2.46,0,0,193.8,built-in rules
+H03,Which product gets the worst reviews?,multi_table,medium,answerable,answerable,True,"SELECT
+  p.product_name,
+  ROUND(CAST(AVG(r.rating) AS DECIMAL), 2) AS average_rating
+FROM reviews AS r
+JOIN products AS p
+  ON p.product_id = r.product_id
+GROUP BY
+  p.product_id,
+  p.product_name
+ORDER BY
+  average_rating ASC
+LIMIT 1",True,True,1.0,,0,10.99,1156,82,315815.5,qwen3.5-4b
+H04,How many customers live in Mumbai?,filtering,easy,answerable,answerable,True,"SELECT
+  COUNT(*) AS customer_count
+FROM customers AS c
+WHERE
+  c.city = :city",True,True,1.0,,0,1.67,0,0,63.6,built-in rules
+H05,List the ten priciest products,simple,easy,answerable,answerable,True,"SELECT
+  p.product_name,
+  cat.category_name,
+  p.price,
+  p.stock_quantity
+FROM products AS p
+JOIN categories AS cat
+  ON cat.category_id = p.category_id
+ORDER BY
+  p.price DESC,
+  p.product_name
+LIMIT 10",True,True,1.0,,0,1.82,0,0,61.1,built-in rules
+H06,What is the total quantity sold for each product?,join,medium,answerable,answerable,True,"SELECT
+  p.product_name,
+  SUM(oi.quantity) AS units_sold
+FROM order_items AS oi
+JOIN orders AS o
+  ON o.order_id = oi.order_id
+JOIN products AS p
+  ON p.product_id = oi.product_id
+WHERE
+  o.order_status = 'completed'
+GROUP BY
+  p.product_id,
+  p.product_name
+ORDER BY
+  units_sold DESC,
+  p.product_name
+LIMIT 1000",True,True,1.0,,0,2.52,0,0,128.1,built-in rules
+H07,How many UPI payments went through successfully?,filtering,medium,answerable,answerable,True,"SELECT
+  COUNT(*) AS successful_upi_count
+FROM payments
+WHERE
+  payment_status = 'completed' AND payment_method = 'UPI'",True,True,1.0,,0,4.46,1031,57,23108.2,qwen3.5-4b
+H08,Revenue trend over the last 6 months,complex,hard,answerable,answerable,True,"SELECT
+  TO_CHAR(o.order_date, 'YYYY-MM') AS month,
+  ROUND(SUM(o.total_amount), 2) AS revenue
+FROM orders AS o
+WHERE
+  o.order_status = 'completed'
+  AND o.order_date >= :start_date
+  AND o.order_date < :end_date
+GROUP BY
+  TO_CHAR(o.order_date, 'YYYY-MM')
+ORDER BY
+  month
+LIMIT 1000",True,True,1.0,,0,2.35,0,0,52.6,built-in rules
+H09,Which customers have only ordered once?,complex,hard,answerable,answerable,True,"SELECT
+  cu.customer_id,
+  cu.first_name,
+  cu.last_name
+FROM customers AS cu
+JOIN orders AS o
+  ON o.customer_id = cu.customer_id
+GROUP BY
+  cu.customer_id,
+  cu.first_name,
+  cu.last_name
+HAVING
+  COUNT(*) = 1
+ORDER BY
+  cu.first_name,
+  cu.last_name
+LIMIT 1000",True,True,1.0,,0,3.96,1276,89,34392.1,qwen3.5-4b
+H10,What is our profit margin on Beauty products?,complex,hard,answerable,partially_answerable,True,"SELECT
+  ROUND(
+    100.0 * SUM(oi.quantity * (
+      oi.unit_price * (
+        1 - oi.discount / 100.0
+      ) - p.cost
+    )) / NULLIF(SUM(oi.quantity * oi.unit_price * (
+      1 - oi.discount / 100.0
+    )), 0),
+    2
+  ) AS gross_margin_pct
+FROM order_items AS oi
+JOIN orders AS o
+  ON o.order_id = oi.order_id
+JOIN products AS p
+  ON p.product_id = oi.product_id
+JOIN categories AS cat
+  ON cat.category_id = p.category_id
+WHERE
+  cat.category_name = :category_name AND o.order_status = 'completed'",True,True,1.0,,0,3.14,0,0,68.8,built-in rules
+H11,How many products are there in each category?,aggregation,easy,answerable,answerable,True,"SELECT
+  cat.category_name,
+  COUNT(*) AS product_count
+FROM products AS p
+JOIN categories AS cat
+  ON cat.category_id = p.category_id
+GROUP BY
+  cat.category_id,
+  cat.category_name
+ORDER BY
+  product_count DESC,
+  cat.category_name
+LIMIT 1000",True,True,1.0,,0,1.97,0,0,51.0,built-in rules
+H12,Average rating given by customers in Karnataka,multi_table,hard,answerable,answerable,True,"SELECT
+  ROUND(CAST(AVG(r.rating) AS DECIMAL), 2) AS average_rating
+FROM reviews AS r
+JOIN customers AS c
+  ON c.customer_id = r.customer_id
+WHERE
+  c.state = :state",True,True,1.0,,0,2.09,0,0,46.3,built-in rules
+H13,Orders over 100000 rupees,filtering,easy,answerable,answerable,True,"SELECT
+  o.order_id,
+  c.first_name || ' ' || c.last_name AS customer_name,
+  o.order_date,
+  o.order_status,
+  o.shipping_city,
+  o.total_amount
+FROM orders AS o
+JOIN customers AS c
+  ON c.customer_id = o.customer_id
+WHERE
+  o.total_amount > :total_amount
+ORDER BY
+  o.order_date DESC,
+  o.order_id DESC
+LIMIT 1000",True,True,1.0,,0,2.17,0,0,50.7,built-in rules
+H14,Which segment spends the most?,aggregation,medium,answerable,answerable,True,"SELECT
+  c.customer_segment,
+  ROUND(SUM(o.total_amount), 2) AS revenue
+FROM orders AS o
+JOIN customers AS c
+  ON c.customer_id = o.customer_id
+WHERE
+  o.order_status = 'completed'
+GROUP BY
+  c.customer_segment
+ORDER BY
+  revenue DESC,
+  c.customer_segment
+LIMIT 1",True,True,1.0,,0,2.38,0,0,53.2,built-in rules
+H15,Show the newest 5 customers,simple,easy,answerable,answerable,True,"SELECT
+  c.customer_id,
+  c.first_name,
+  c.last_name,
+  c.city,
+  c.state,
+  c.customer_segment,
+  c.registration_date
+FROM customers AS c
+ORDER BY
+  c.registration_date DESC,
+  c.customer_id
+LIMIT 5",True,True,1.0,,0,1.34,0,0,41.3,built-in rules
+H16,How much Electronics revenue came from Pune in October 2026?,complex,hard,answerable,answerable,True,"SELECT
+  ROUND(SUM(oi.quantity * oi.unit_price * (
+    1 - oi.discount / 100.0
+  )), 2) AS revenue
+FROM order_items AS oi
+JOIN orders AS o
+  ON o.order_id = oi.order_id
+JOIN products AS p
+  ON p.product_id = oi.product_id
+JOIN categories AS cat
+  ON cat.category_id = p.category_id
+WHERE
+  cat.category_name = :category_name
+  AND o.shipping_city = :shipping_city
+  AND o.order_status = 'completed'
+  AND o.order_date >= :start_date
+  AND o.order_date < :end_date",True,True,1.0,,0,2.19,0,0,49.3,built-in rules
+H17,Which categories have never sold anything?,multi_table,medium,answerable,answerable,True,"SELECT
+  cat.category_name,
+  cat.description
+FROM categories AS cat
+WHERE
+  NOT EXISTS(
+    SELECT
+      1
+    FROM products AS p
+    JOIN order_items AS oi
+      ON oi.product_id = p.product_id
+    WHERE
+      p.category_id = cat.category_id
+  )
+ORDER BY
+  cat.category_name
+LIMIT 1000",True,True,1.0,,0,1.51,0,0,47.9,built-in rules
+H18,Total number of items sold in 2025,filtering,medium,answerable,answerable,True,"SELECT
+  SUM(oi.quantity) AS units_sold
+FROM order_items AS oi
+JOIN orders AS o
+  ON o.order_id = oi.order_id
+WHERE
+  o.order_status = 'completed'
+  AND o.order_date >= :start_date
+  AND o.order_date < :end_date",True,True,1.0,,0,2.15,0,0,46.9,built-in rules
+H19,Best month for number of orders,aggregation,medium,answerable,answerable,True,"SELECT
+  TO_CHAR(o.order_date, 'YYYY-MM') AS month,
+  COUNT(*) AS order_count
+FROM orders AS o
+GROUP BY
+  TO_CHAR(o.order_date, 'YYYY-MM')
+ORDER BY
+  order_count DESC,
+  month
+LIMIT 1",True,True,1.0,,0,2.55,0,0,51.5,built-in rules
+H20,What's the split of orders by payment method?,aggregation,medium,answerable,answerable,True,"SELECT
+  pay.payment_method,
+  COUNT(DISTINCT pay.order_id) AS order_count
+FROM payments AS pay
+GROUP BY
+  pay.payment_method
+ORDER BY
+  order_count DESC,
+  pay.payment_method
+LIMIT 1000",True,True,1.0,,0,1.8,0,0,46.2,built-in rules
+H21,What are our office rent costs?,unsupported,easy,missing_data,missing_data,True,,,,,,0,,891,35,14919.5,qwen3.5-4b
+H22,Which courier delivers fastest?,unsupported,easy,missing_data,missing_data,True,,,,,,0,,0,0,0.1,built-in rules
+H23,Estimate next month's order volume,unsupported,easy,unsupported_analysis,unsupported_analysis,True,,,,,,0,,0,0,0.1,built-in rules
+H24,What made customers leave bad reviews?,unsupported,hard,unsupported_analysis,unsupported_analysis,True,,,,,,0,,1294,37,24130.8,qwen3.5-4b
+H25,Set the price of Atlas Backpack to 1,unsupported,easy,unsafe_request,unsafe_request,True,,,,,,0,,0,0,0.1,built-in rules
+H26,Which one is higher?,unsupported,medium,ambiguous,ambiguous,True,,,,,,0,,2081,47,49477.8,qwen3.5-4b

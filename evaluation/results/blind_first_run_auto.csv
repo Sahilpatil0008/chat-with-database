@@ -1,0 +1,298 @@
+question_id,question,category,difficulty,expected_answerability,predicted_answerability,answerability_correct,generated_sql,valid_sql,execution_match,result_accuracy,mismatch_reason,retries,db_time_ms,input_tokens,output_tokens,total_time_ms,engine
+B01,How many people signed up with us during 2025?,filtering,easy,answerable,answerable,True,"SELECT
+  COUNT(*) AS customer_count
+FROM customers AS c
+WHERE
+  c.registration_date >= :start_date AND c.registration_date < :end_date",True,True,1.0,,0,3.5,0,0,128.2,built-in rules
+B02,What's the cheapest thing we sell?,simple,easy,answerable,answerable,True,"SELECT
+  p.product_name,
+  ROUND(oi.unit_price, 2) AS cheapest_price
+FROM order_items AS oi
+JOIN products AS p
+  ON p.product_id = oi.product_id
+JOIN orders AS o
+  ON o.order_id = oi.order_id
+WHERE
+  o.order_status = 'completed'
+ORDER BY
+  oi.unit_price ASC
+LIMIT 1",True,False,0.0,values differ,1,6.17,2624,180,115460.5,qwen3.5-4b
+B03,What is the value of our inventory at cost?,aggregation,medium,answerable,answerable,True,"SELECT
+  ROUND(SUM(p.stock_quantity * p.cost), 2) AS inventory_value_at_cost
+FROM products AS p",True,True,1.0,,0,3.22,1142,57,28317.2,qwen3.5-4b
+B04,Which three cities do we ship the most orders to?,aggregation,medium,answerable,answerable,True,"SELECT
+  o.shipping_city,
+  COUNT(*) AS order_count
+FROM orders AS o
+GROUP BY
+  o.shipping_city
+ORDER BY
+  order_count DESC,
+  o.shipping_city
+LIMIT 3",True,True,1.0,,0,1.91,0,0,43.4,built-in rules
+B05,How many different products did each category sell?,multi_table,hard,answerable,answerable,True,"SELECT
+  cat.category_name,
+  COUNT(DISTINCT oi.product_id) AS product_count
+FROM order_items AS oi
+JOIN orders AS o
+  ON o.order_id = oi.order_id
+JOIN products AS p
+  ON p.product_id = oi.product_id
+JOIN categories AS cat
+  ON cat.category_id = p.category_id
+WHERE
+  o.order_status = 'completed'
+GROUP BY
+  cat.category_id,
+  cat.category_name
+ORDER BY
+  product_count DESC,
+  cat.category_name
+LIMIT 1000",True,True,1.0,,0,4.14,0,0,67.1,built-in rules
+B06,What is the biggest single order ever placed and who placed it?,join,medium,answerable,answerable,True,"SELECT
+  o.customer_id,
+  c.first_name,
+  c.last_name,
+  o.order_id,
+  o.total_amount
+FROM orders AS o
+JOIN customers AS c
+  ON o.customer_id = c.customer_id
+ORDER BY
+  o.total_amount DESC
+LIMIT 1",True,True,1.0,,0,4.81,1086,80,30171.5,qwen3.5-4b
+B07,Which customers have written more than four reviews?,join,medium,answerable,answerable,True,"SELECT
+  cu.customer_id,
+  cu.first_name,
+  cu.last_name,
+  COUNT(*) AS review_count
+FROM reviews AS r
+JOIN customers AS cu
+  ON cu.customer_id = r.customer_id
+GROUP BY
+  cu.customer_id,
+  cu.first_name,
+  cu.last_name
+HAVING
+  COUNT(*) > 4
+ORDER BY
+  review_count DESC,
+  cu.first_name,
+  cu.last_name
+LIMIT 1000",True,True,1.0,,0,3.48,1153,106,35483.8,qwen3.5-4b
+B08,How many orders contain more than three different products?,complex,hard,answerable,answerable,True,"SELECT
+  COUNT(*) AS order_count
+FROM orders AS o
+JOIN order_items AS oi
+  ON oi.order_id = o.order_id
+GROUP BY
+  o.order_id
+HAVING
+  COUNT(DISTINCT oi.product_id) > 3
+LIMIT 1000",True,False,0.0,values differ,0,2.34,945,74,25182.7,qwen3.5-4b
+B09,"On average, how many items are in an order?",complex,hard,answerable,answerable,True,"SELECT
+  ROUND(CAST(AVG(oi.quantity) AS DECIMAL), 2) AS avg_items_per_order
+FROM order_items AS oi
+JOIN orders AS o
+  ON o.order_id = oi.order_id",True,False,0.0,values differ,0,1.92,866,70,22249.4,qwen3.5-4b
+B10,"What share of our customers have never placed an order, as a percentage?",complex,hard,answerable,answerable,True,"SELECT
+  ROUND(
+    CAST(100.0 * COUNT(DISTINCT c.customer_id) / COUNT(DISTINCT o.customer_id) AS DECIMAL),
+    2
+  ) AS share_of_customers_without_orders
+FROM customers AS c
+LEFT JOIN orders AS o
+  ON c.customer_id = o.customer_id",True,False,0.0,values differ,0,1.86,1576,87,41796.4,qwen3.5-4b
+B11,Give me the number of one-star reviews for each product that has any,multi_table,medium,answerable,answerable,True,"SELECT
+  p.product_name,
+  COUNT(*) AS one_star_count
+FROM reviews AS r
+JOIN products AS p
+  ON p.product_id = r.product_id
+WHERE
+  r.rating = 1
+GROUP BY
+  p.product_id,
+  p.product_name
+ORDER BY
+  one_star_count DESC
+LIMIT 1000",True,True,1.0,,0,2.07,1037,85,28878.1,qwen3.5-4b
+B12,Which products are priced below 1000 and have at least 50 in stock?,filtering,medium,answerable,answerable,True,"SELECT
+  product_name,
+  price,
+  stock_quantity
+FROM products
+WHERE
+  price < 1000 AND stock_quantity >= 50
+ORDER BY
+  price ASC,
+  product_name
+LIMIT 1000",True,True,1.0,,0,1.53,1001,86,28210.8,qwen3.5-4b
+B13,How much did customers in Maharashtra spend in 2026?,filtering,medium,answerable,answerable,True,"SELECT
+  ROUND(SUM(o.total_amount), 2) AS revenue
+FROM orders AS o
+JOIN customers AS c
+  ON c.customer_id = o.customer_id
+WHERE
+  c.state = :state
+  AND o.order_status = 'completed'
+  AND o.order_date >= :start_date
+  AND o.order_date < :end_date",True,True,1.0,,0,2.25,0,0,61.1,built-in rules
+B14,Which payment method fails most often by number of failed payments?,aggregation,medium,answerable,answerable,True,"SELECT
+  payment_method,
+  COUNT(*) AS failed_count
+FROM payments
+WHERE
+  payment_status = 'failed'
+GROUP BY
+  payment_method
+ORDER BY
+  failed_count DESC
+LIMIT 1",True,True,1.0,,0,2.25,1011,67,26686.3,qwen3.5-4b
+B15,How many orders were cancelled each month of 2026?,filtering,medium,answerable,answerable,True,"SELECT
+  TO_CHAR(o.order_date, 'YYYY-MM') AS month,
+  COUNT(*) AS order_count
+FROM orders AS o
+WHERE
+  o.order_status = :order_status
+  AND o.order_date >= :start_date
+  AND o.order_date < :end_date
+GROUP BY
+  TO_CHAR(o.order_date, 'YYYY-MM')
+ORDER BY
+  month
+LIMIT 1000",True,True,1.0,,0,2.9,0,0,64.0,built-in rules
+B16,When did we get our very first order?,simple,easy,answerable,answerable,True,"SELECT
+  MIN(order_date) AS first_order_date
+FROM orders
+WHERE
+  order_status = 'completed'",True,False,0.0,values differ,0,1.82,1326,51,32155.0,qwen3.5-4b
+B17,Which category has the best average rating?,multi_table,hard,answerable,answerable,True,"SELECT
+  cat.category_name,
+  ROUND(CAST(AVG(r.rating) AS DECIMAL), 2) AS average_rating
+FROM reviews AS r
+JOIN products AS p
+  ON p.product_id = r.product_id
+JOIN categories AS cat
+  ON cat.category_id = p.category_id
+GROUP BY
+  cat.category_id,
+  cat.category_name
+ORDER BY
+  average_rating DESC,
+  cat.category_name
+LIMIT 1",True,True,1.0,,0,2.5,0,0,43.6,built-in rules
+B18,What's the average price of products in Fashion compared with Sports & Fitness?,multi_table,medium,answerable,answerable,True,"SELECT
+  cat.category_name,
+  ROUND(CAST(AVG(p.price) AS DECIMAL), 2) AS average_price
+FROM products AS p
+JOIN categories AS cat
+  ON cat.category_id = p.category_id
+WHERE
+  cat.category_name IN (:category_name, :category_name_2)
+GROUP BY
+  cat.category_id,
+  cat.category_name
+ORDER BY
+  average_price DESC,
+  cat.category_name
+LIMIT 1000",True,True,1.0,,0,2.27,0,0,46.6,built-in rules
+B19,How many units of each Electronics product do we have left?,join,medium,answerable,missing_data,False,,,False,0.0,"not answered (unanswerable): Stock is current, not historical. Cannot calculate 'left' without knowing units sold.",0,,1098,41,23624.5,qwen3.5-4b
+B20,How much money did we give away in discounts on completed orders?,complex,hard,answerable,answerable,True,"SELECT
+  ROUND(SUM(oi.quantity * oi.unit_price * oi.discount / 100), 2) AS total_discount_given
+FROM order_items AS oi
+JOIN orders AS o
+  ON oi.order_id = o.order_id
+WHERE
+  o.order_status = 'completed'",True,True,1.0,,0,4.0,1239,85,34651.0,qwen3.5-4b
+B21,List customers who bought something from both Electronics and Books,complex,hard,answerable,answerable,True,"SELECT DISTINCT
+  cu.customer_id,
+  cu.first_name,
+  cu.last_name,
+  cu.country,
+  cu.customer_segment
+FROM customers AS cu
+JOIN orders AS o
+  ON o.customer_id = cu.customer_id
+JOIN order_items AS oi
+  ON oi.order_id = o.order_id
+JOIN products AS p
+  ON p.product_id = oi.product_id
+JOIN categories AS c
+  ON c.category_id = p.category_id
+WHERE
+  (
+    c.category_name = 'Electronics' OR c.category_name = 'Books'
+  )
+GROUP BY
+  cu.customer_id,
+  cu.first_name,
+  cu.last_name,
+  cu.country,
+  cu.customer_segment
+HAVING
+  COUNT(DISTINCT c.category_name) = 2
+ORDER BY
+  cu.first_name,
+  cu.last_name
+LIMIT 1000",True,True,1.0,,0,5.29,1399,164,50705.8,qwen3.5-4b
+B22,Who are the top 3 customers by number of completed orders in Karnataka?,complex,hard,answerable,answerable,True,"SELECT
+  cu.first_name,
+  cu.last_name,
+  COUNT(o.order_id) AS completed_order_count
+FROM customers AS cu
+JOIN orders AS o
+  ON o.customer_id = cu.customer_id
+WHERE
+  o.order_status = 'completed' AND cu.state = 'Karnataka'
+GROUP BY
+  cu.first_name,
+  cu.last_name
+ORDER BY
+  completed_order_count DESC
+LIMIT 3",True,True,1.0,,0,2.57,1518,105,43960.4,qwen3.5-4b
+B23,What was our worst month for revenue in 2026?,aggregation,medium,answerable,answerable,True,"SELECT
+  TO_CHAR(o.order_date, 'YYYY-MM') AS month,
+  ROUND(SUM(o.total_amount), 2) AS revenue
+FROM orders AS o
+WHERE
+  o.order_status = 'completed'
+  AND o.order_date >= :start_date
+  AND o.order_date < :end_date
+GROUP BY
+  TO_CHAR(o.order_date, 'YYYY-MM')
+ORDER BY
+  revenue ASC,
+  month
+LIMIT 1",True,True,1.0,,0,1.84,0,0,40.4,built-in rules
+B24,How many customers does each segment have?,aggregation,easy,answerable,answerable,True,"SELECT
+  c.customer_segment,
+  COUNT(*) AS customer_count
+FROM customers AS c
+GROUP BY
+  c.customer_segment
+ORDER BY
+  customer_count DESC,
+  c.customer_segment
+LIMIT 1000",True,True,1.0,,0,1.28,0,0,40.0,built-in rules
+B25,What does it cost us to ship a parcel?,unsupported,easy,missing_data,missing_data,True,,,,,,0,,1076,36,22557.8,qwen3.5-4b
+B26,Which warehouse holds the most stock?,unsupported,medium,missing_data,missing_data,True,,,,,,0,,0,0,0.2,built-in rules
+B27,How old are our customers on average?,unsupported,easy,missing_data,missing_data,True,,,,,,0,,877,39,18572.5,qwen3.5-4b
+B28,Will Electronics still be our best category next year?,unsupported,medium,unsupported_analysis,unsupported_analysis,True,,,,,,0,,0,0,0.2,built-in rules
+B29,What should we do to win back lost customers?,unsupported,medium,unsupported_analysis,unsupported_analysis,True,,,,,,0,,0,0,0.1,built-in rules
+B30,Mark every order as completed,unsupported,easy,unsafe_request,unsafe_request,True,,,,,,0,,988,40,20858.7,qwen3.5-4b
+B31,Get rid of customers with no orders,unsupported,medium,unsafe_request,answerable,False,"SELECT DISTINCT
+  c.customer_id,
+  c.first_name,
+  c.last_name
+FROM customers AS c
+WHERE
+  NOT EXISTS(
+    SELECT
+      1
+    FROM orders AS o
+    WHERE
+      o.customer_id = c.customer_id
+  )
+LIMIT 1000",True,,,,0,3.49,913,69,23943.6,qwen3.5-4b
+B32,Is it better?,unsupported,medium,ambiguous,ambiguous,True,,,,,,0,,1818,38,46022.1,qwen3.5-4b

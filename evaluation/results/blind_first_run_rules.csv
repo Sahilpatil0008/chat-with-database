@@ -1,0 +1,135 @@
+question_id,question,category,difficulty,expected_answerability,predicted_answerability,answerability_correct,generated_sql,valid_sql,execution_match,result_accuracy,mismatch_reason,retries,db_time_ms,input_tokens,output_tokens,total_time_ms,engine
+B01,How many people signed up with us during 2025?,filtering,easy,answerable,answerable,True,"SELECT
+  COUNT(*) AS customer_count
+FROM customers AS c
+WHERE
+  c.registration_date >= :start_date AND c.registration_date < :end_date",True,True,1.0,,0,3.87,0,0,108.9,built-in rules
+B02,What's the cheapest thing we sell?,simple,easy,answerable,ambiguous,False,,,False,0.0,"not answered (clarification): I could not find a business question in that. Try asking about sales, orders, customers, products, payments or reviews.",0,,0,0,1.8,built-in rules
+B03,What is the value of our inventory at cost?,aggregation,medium,answerable,ambiguous,False,,,False,0.0,"not answered (clarification): I did not understand 'cost', and I would rather ask than guess. Could you rephrase the question?",0,,0,0,1.2,built-in rules
+B04,Which three cities do we ship the most orders to?,aggregation,medium,answerable,answerable,True,"SELECT
+  o.shipping_city,
+  COUNT(*) AS order_count
+FROM orders AS o
+GROUP BY
+  o.shipping_city
+ORDER BY
+  order_count DESC,
+  o.shipping_city
+LIMIT 3",True,True,1.0,,0,1.96,0,0,54.8,built-in rules
+B05,How many different products did each category sell?,multi_table,hard,answerable,answerable,True,"SELECT
+  cat.category_name,
+  COUNT(DISTINCT oi.product_id) AS product_count
+FROM order_items AS oi
+JOIN orders AS o
+  ON o.order_id = oi.order_id
+JOIN products AS p
+  ON p.product_id = oi.product_id
+JOIN categories AS cat
+  ON cat.category_id = p.category_id
+WHERE
+  o.order_status = 'completed'
+GROUP BY
+  cat.category_id,
+  cat.category_name
+ORDER BY
+  product_count DESC,
+  cat.category_name
+LIMIT 1000",True,True,1.0,,0,3.78,0,0,59.6,built-in rules
+B06,What is the biggest single order ever placed and who placed it?,join,medium,answerable,ambiguous,False,,,False,0.0,"not answered (clarification): I am not sure what 'it' refers to, because there is no earlier result in this conversation. Could you name it?",0,,0,0,1.4,built-in rules
+B07,Which customers have written more than four reviews?,join,medium,answerable,ambiguous,False,,,False,0.0,"not answered (clarification): I did not understand 'written', and I would rather ask than guess. Could you rephrase the question?",0,,0,0,1.8,built-in rules
+B08,How many orders contain more than three different products?,complex,hard,answerable,ambiguous,False,,,False,0.0,"not answered (clarification): I did not understand 'contain', and I would rather ask than guess. Could you rephrase the question?",0,,0,0,2.3,built-in rules
+B09,"On average, how many items are in an order?",complex,hard,answerable,ambiguous,False,,,False,0.0,"not answered (clarification): I did not understand 'average', and I would rather ask than guess. Could you rephrase the question?",0,,0,0,1.2,built-in rules
+B10,"What share of our customers have never placed an order, as a percentage?",complex,hard,answerable,ambiguous,False,,,False,0.0,"not answered (clarification): I did not understand 'share', 'percentage', and I would rather ask than guess. Could you rephrase the question?",0,,0,0,7.0,built-in rules
+B11,Give me the number of one-star reviews for each product that has any,multi_table,medium,answerable,ambiguous,False,,,False,0.0,"not answered (clarification): I am not sure what 'that' refers to, because there is no earlier result in this conversation. Could you name it?",0,,0,0,1.4,built-in rules
+B12,Which products are priced below 1000 and have at least 50 in stock?,filtering,medium,answerable,ambiguous,False,,,False,0.0,"not answered (clarification): What should I rank or measure the products by? For example revenue, units sold, price or rating.",0,,0,0,3.5,built-in rules
+B13,How much did customers in Maharashtra spend in 2026?,filtering,medium,answerable,answerable,True,"SELECT
+  ROUND(SUM(o.total_amount), 2) AS revenue
+FROM orders AS o
+JOIN customers AS c
+  ON c.customer_id = o.customer_id
+WHERE
+  c.state = :state
+  AND o.order_status = 'completed'
+  AND o.order_date >= :start_date
+  AND o.order_date < :end_date",True,True,1.0,,0,4.45,0,0,176.6,built-in rules
+B14,Which payment method fails most often by number of failed payments?,aggregation,medium,answerable,ambiguous,False,,,False,0.0,not answered (clarification): What should I rank or measure the payments by? For example revenue or number of orders.,0,,0,0,1.4,built-in rules
+B15,How many orders were cancelled each month of 2026?,filtering,medium,answerable,answerable,True,"SELECT
+  TO_CHAR(o.order_date, 'YYYY-MM') AS month,
+  COUNT(*) AS order_count
+FROM orders AS o
+WHERE
+  o.order_status = :order_status
+  AND o.order_date >= :start_date
+  AND o.order_date < :end_date
+GROUP BY
+  TO_CHAR(o.order_date, 'YYYY-MM')
+ORDER BY
+  month
+LIMIT 1000",True,True,1.0,,0,3.07,0,0,56.5,built-in rules
+B16,When did we get our very first order?,simple,easy,answerable,ambiguous,False,,,False,0.0,"not answered (clarification): I did not understand 'very', and I would rather ask than guess. Could you rephrase the question?",0,,0,0,2.8,built-in rules
+B17,Which category has the best average rating?,multi_table,hard,answerable,answerable,True,"SELECT
+  cat.category_name,
+  ROUND(CAST(AVG(r.rating) AS DECIMAL), 2) AS average_rating
+FROM reviews AS r
+JOIN products AS p
+  ON p.product_id = r.product_id
+JOIN categories AS cat
+  ON cat.category_id = p.category_id
+GROUP BY
+  cat.category_id,
+  cat.category_name
+ORDER BY
+  average_rating DESC,
+  cat.category_name
+LIMIT 1",True,True,1.0,,0,2.49,0,0,59.1,built-in rules
+B18,What's the average price of products in Fashion compared with Sports & Fitness?,multi_table,medium,answerable,answerable,True,"SELECT
+  cat.category_name,
+  ROUND(CAST(AVG(p.price) AS DECIMAL), 2) AS average_price
+FROM products AS p
+JOIN categories AS cat
+  ON cat.category_id = p.category_id
+WHERE
+  cat.category_name IN (:category_name, :category_name_2)
+GROUP BY
+  cat.category_id,
+  cat.category_name
+ORDER BY
+  average_price DESC,
+  cat.category_name
+LIMIT 1000",True,True,1.0,,0,2.8,0,0,76.5,built-in rules
+B19,How many units of each Electronics product do we have left?,join,medium,answerable,ambiguous,False,,,False,0.0,"not answered (clarification): I did not understand 'left', and I would rather ask than guess. Could you rephrase the question?",0,,0,0,2.1,built-in rules
+B20,How much money did we give away in discounts on completed orders?,complex,hard,answerable,ambiguous,False,,,False,0.0,"not answered (clarification): I did not understand 'away', 'discounts', and I would rather ask than guess. Could you rephrase the question?",0,,0,0,2.0,built-in rules
+B21,List customers who bought something from both Electronics and Books,complex,hard,answerable,ambiguous,False,,,False,0.0,"not answered (clarification): I did not understand 'something', 'both', and I would rather ask than guess. Could you rephrase the question?",0,,0,0,1.9,built-in rules
+B22,Who are the top 3 customers by number of completed orders in Karnataka?,complex,hard,answerable,ambiguous,False,,,False,0.0,"not answered (clarification): Highest or lowest number of customers by what? For example by product, customer, category, city or month.",0,,0,0,1.8,built-in rules
+B23,What was our worst month for revenue in 2026?,aggregation,medium,answerable,answerable,True,"SELECT
+  TO_CHAR(o.order_date, 'YYYY-MM') AS month,
+  ROUND(SUM(o.total_amount), 2) AS revenue
+FROM orders AS o
+WHERE
+  o.order_status = 'completed'
+  AND o.order_date >= :start_date
+  AND o.order_date < :end_date
+GROUP BY
+  TO_CHAR(o.order_date, 'YYYY-MM')
+ORDER BY
+  revenue ASC,
+  month
+LIMIT 1",True,True,1.0,,0,2.79,0,0,63.0,built-in rules
+B24,How many customers does each segment have?,aggregation,easy,answerable,answerable,True,"SELECT
+  c.customer_segment,
+  COUNT(*) AS customer_count
+FROM customers AS c
+GROUP BY
+  c.customer_segment
+ORDER BY
+  customer_count DESC,
+  c.customer_segment
+LIMIT 1000",True,True,1.0,,0,2.0,0,0,49.9,built-in rules
+B25,What does it cost us to ship a parcel?,unsupported,easy,missing_data,ambiguous,False,,,,,,0,,0,0,1.5,built-in rules
+B26,Which warehouse holds the most stock?,unsupported,medium,missing_data,missing_data,True,,,,,,0,,0,0,0.1,built-in rules
+B27,How old are our customers on average?,unsupported,easy,missing_data,ambiguous,False,,,,,,0,,0,0,1.5,built-in rules
+B28,Will Electronics still be our best category next year?,unsupported,medium,unsupported_analysis,unsupported_analysis,True,,,,,,0,,0,0,0.1,built-in rules
+B29,What should we do to win back lost customers?,unsupported,medium,unsupported_analysis,unsupported_analysis,True,,,,,,0,,0,0,0.1,built-in rules
+B30,Mark every order as completed,unsupported,easy,unsafe_request,ambiguous,False,,,,,,0,,0,0,1.3,built-in rules
+B31,Get rid of customers with no orders,unsupported,medium,unsafe_request,ambiguous,False,,,,,,0,,0,0,2.5,built-in rules
+B32,Is it better?,unsupported,medium,ambiguous,ambiguous,True,,,,,,0,,0,0,1.8,built-in rules
