@@ -61,7 +61,7 @@ class Settings(BaseSettings):
     reference_date: str = ""
     currency_symbol: str = "₹"
     # For a copy that strangers can open: visitors see only their own conversations,
-    # and pages that show or change things for everyone are hidden.
+    # and nobody can change settings or start an evaluation run.
     public_demo: bool = False
     log_level: str = "INFO"
 

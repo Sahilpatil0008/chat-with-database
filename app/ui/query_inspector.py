@@ -6,6 +6,7 @@ import streamlit as st
 
 from app.schemas.response_schemas import FinalResponse
 from app.schemas.sql_schemas import QueryAttempt
+from app.services.state_store import log_fields
 from app.ui import charts
 from app.utils.helpers import humanize, to_csv, to_frame
 
@@ -114,11 +115,21 @@ def render_context(r: FinalResponse) -> None:
                 st.code(e.sql, language="sql")
 
 
+def _history(service) -> list[dict]:
+    """Every question on a private install. On a public one, only what this visitor asked."""
+    if not service.settings.public_demo:
+        return service.store.query_logs(1000)
+    turns = [t for cid in st.session_state.get("mine", ()) for t in service.store.turns(cid)]
+    return [log_fields(t) | {"created_at": t.created_at.replace(tzinfo=None)} for t in sorted(turns, key=lambda t: t.created_at, reverse=True)]
+
+
 def page(service) -> None:
     st.title("Query history")
     history, lab = st.tabs(["History", "SQL lab"])
     with history:
-        logs = service.store.query_logs(1000)
+        logs = _history(service)
+        if service.settings.public_demo:
+            st.caption("Only your own questions from this visit are listed.")
         if not logs:
             st.info("No questions yet. Ask one in Chat and it will appear here.")
         else:

@@ -76,6 +76,18 @@ def _dict(row) -> dict[str, Any]:
     return {c.name: getattr(row, c.name) for c in row.__table__.columns}
 
 
+def log_fields(r: FinalResponse) -> dict[str, Any]:
+    """What the query history shows about one answered question."""
+    final = r.attempts[-1] if r.attempts else None
+    return dict(
+        question=r.question, status=r.status, label=r.classification.label, sql=r.final_sql or (final.sql if final else None),
+        generated_sql=bool(final), valid_sql=bool(final and final.validation.is_valid),
+        row_count=r.result.row_count if r.result and r.result.status == "success" else None,
+        db_time_ms=r.result.execution_time_ms if r.result and r.result.status != "blocked" else None,
+        total_time_ms=r.total_time_ms, retries=r.retries, engine=r.engine, input_tokens=r.usage.input_tokens,
+        output_tokens=r.usage.output_tokens, error=final.error.message if final and final.error else None)
+
+
 class StateStore:
     def __init__(self, url: str):
         parsed = make_url(url)
@@ -119,15 +131,8 @@ class StateStore:
 
     # ------------------------------------------------------------------ logs
     def log_query(self, r: FinalResponse) -> None:
-        final = r.attempts[-1] if r.attempts else None
         with Session(self.engine) as s, s.begin():
-            s.add(QueryLog(
-                question=r.question, status=r.status, label=r.classification.label, sql=r.final_sql or (final.sql if final else None),
-                generated_sql=bool(final), valid_sql=bool(final and final.validation.is_valid),
-                row_count=r.result.row_count if r.result and r.result.status == "success" else None,
-                db_time_ms=r.result.execution_time_ms if r.result and r.result.status != "blocked" else None,
-                total_time_ms=r.total_time_ms, retries=r.retries, engine=r.engine, input_tokens=r.usage.input_tokens,
-                output_tokens=r.usage.output_tokens, error=final.error.message if final and final.error else None))
+            s.add(QueryLog(**log_fields(r)))
 
     def log_security_event(self, source: str, question: str, sql: str | None, reason: str) -> None:
         with Session(self.engine) as s, s.begin():

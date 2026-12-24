@@ -86,3 +86,26 @@ def test_public_demo_evaluation_is_read_only(new_service, monkeypatch):
     assert not at.exception and not at.button and not at.tabs
     assert any(m.label == "Execution accuracy" for m in at.metric)
     assert not any("only its author" in str(d.value.values) for d in at.dataframe)
+
+
+def test_public_demo_history_and_settings(new_service, monkeypatch):
+    s = new_service(public_demo=True)
+    monkeypatch.setattr(dashboard, "load_service", lambda: s)
+    mine, other = s.conversations.ensure(None, "mine"), s.conversations.ensure(None, "other")
+    s.ask("How many customers are registered?", mine)
+    s.ask("Show revenue by category", other)
+
+    def history():
+        from app.ui import dashboard, query_inspector
+        query_inspector.page(dashboard.load_service())
+    at = AppTest.from_function(history, default_timeout=60)
+    at.session_state["mine"] = {mine}
+    at.run()
+    assert not at.exception and list(at.dataframe[0].value["Question"]) == ["How many customers are registered?"]
+
+    def settings():
+        from app.ui import dashboard
+        dashboard.settings_page(dashboard.load_service())
+    at = AppTest.from_function(settings, default_timeout=60).run()
+    assert not at.exception and at.number_input and all(n.disabled for n in at.number_input)
+    assert next(b for b in at.button if b.label == "Apply").disabled and not any("Download" in b.label for b in at.button)

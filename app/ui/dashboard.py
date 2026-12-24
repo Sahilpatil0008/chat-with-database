@@ -61,7 +61,11 @@ def _model_settings(service: ChatWithDatabase) -> None:
         st.success(f"{service.model.label} is installed. It answers questions the built-in rules do not understand.", icon=":material/check_circle:")
         return
     if s.sql_engine == "rules":
-        st.info("The trained model is turned off by `SQL_ENGINE=rules`.", icon=":material/info:")
+        st.info("This online copy answers with the built-in rules only. The trained model needs about 5 GB of memory. To use it, run the app on your own computer."
+                if s.public_demo else "The trained model is turned off by `SQL_ENGINE=rules`.", icon=":material/info:")
+        return
+    if s.public_demo:
+        st.info("The trained model is not installed on this server, so the built-in rules answer.", icon=":material/info:")
         return
     chosen = MODELS[s.model_name]
     st.warning(f"The trained model is not installed, so only common phrasing is understood. {chosen.label} is a {chosen.size / 1e9:.1f} GB download and needs about "
@@ -84,15 +88,18 @@ def settings_page(service: ChatWithDatabase) -> None:
     st.markdown(f"**SQL generation:** {service.engine_name}  \n**Embeddings:** {service.vectors.embedder.name}  \n**Database:** {'PostgreSQL' if s.dialect == 'postgres' else 'SQLite'}")
     _model_settings(service)
     st.subheader("Limits", anchor=False)
-    st.caption("Changes apply to everyone using this app until it restarts. Set permanent values in `.env`.")
+    if s.public_demo:
+        st.caption("Read-only here, because this copy is shared. You can change them when you run the app yourself.")
+    else:
+        st.caption("Changes apply to everyone using this app until it restarts. Set permanent values in `.env`.")
     with st.form("limits", border=False):
         a, b = st.columns(2)
-        rows = a.number_input("Maximum rows", 1, 1000, s.max_rows)
-        timeout = b.number_input("Query timeout (seconds)", 1, 120, int(s.query_timeout_seconds))
-        retries = a.number_input("Maximum repairs", 0, 3, s.max_retries)
-        top_schema = b.number_input("Tables to retrieve", 1, 20, s.top_k_schema)
-        top_examples = a.number_input("Example queries to retrieve", 0, 10, s.top_k_examples)
-        if st.form_submit_button("Apply"):
+        rows = a.number_input("Maximum rows", 1, 1000, s.max_rows, disabled=s.public_demo)
+        timeout = b.number_input("Query timeout (seconds)", 1, 120, int(s.query_timeout_seconds), disabled=s.public_demo)
+        retries = a.number_input("Maximum repairs", 0, 3, s.max_retries, disabled=s.public_demo)
+        top_schema = b.number_input("Tables to retrieve", 1, 20, s.top_k_schema, disabled=s.public_demo)
+        top_examples = a.number_input("Example queries to retrieve", 0, 10, s.top_k_examples, disabled=s.public_demo)
+        if st.form_submit_button("Apply", disabled=s.public_demo) and not s.public_demo:
             s.max_rows, s.query_timeout_seconds, s.max_retries, s.top_k_schema, s.top_k_examples = int(rows), float(timeout), int(retries), int(top_schema), int(top_examples)
             st.toast("Limits updated.")
     st.subheader("Connection safety", anchor=False)
@@ -135,13 +142,10 @@ def run() -> None:
         return st.Page(view, title=name, icon=icon, url_path=path, default=default)
 
     chat_page = bind(chat.page, "Chat", ":material/chat:", "chat", True)
-    explorer = bind(database_explorer.page, "Database explorer", ":material/table:", "database")
-    evaluation = bind(analytics.page, "Evaluation dashboard", ":material/monitoring:", "evaluation")
-    if service.settings.public_demo:
-        pages = [chat_page, explorer, evaluation]
-    else:
-        pages = [chat_page, explorer, bind(query_inspector.page, "Query history", ":material/history:", "history"), evaluation,
-                 bind(settings_page, "Settings", ":material/settings:", "settings")]
-    current = st.navigation(pages)
+    current = st.navigation([
+        chat_page, bind(database_explorer.page, "Database explorer", ":material/table:", "database"),
+        bind(query_inspector.page, "Query history", ":material/history:", "history"),
+        bind(analytics.page, "Evaluation dashboard", ":material/monitoring:", "evaluation"),
+        bind(settings_page, "Settings", ":material/settings:", "settings")])
     _sidebar(service, chat_page)
     current.run()
