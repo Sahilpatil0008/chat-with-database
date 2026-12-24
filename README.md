@@ -43,6 +43,10 @@ python deploy/huggingface/publish.py your-name/chat-with-database
 
 This creates or updates a Docker Space with the model built in. Docker Spaces need a paid Hugging Face plan; the CPU Basic hardware itself has no hourly cost. On its 2 cores the trained model takes about 1 to 2 minutes per question. The Space sets `PUBLIC_DEMO=true`, so visitors see only their own conversations. Its disk is cleared on restart.
 
+### Streamlit Community Cloud (free, no trained model)
+
+On https://share.streamlit.io, create an app from this repository with branch `main` and main file `deploy/streamlit/streamlit_app.py`. No settings are needed. Its memory limit is too small for the trained model, so only the built-in rules answer and unusual wording is declined.
+
 ### Hugging Face Space (free)
 
 `deploy/huggingface` has a Gradio version for the free shared GPU (ZeroGPU). It uses the same rules, safety checks and database, and runs the model with `transformers`. To publish it to your account:
