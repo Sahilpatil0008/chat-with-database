@@ -1,0 +1,12 @@
+sqlalchemy>=2.0.36,<2.1
+pydantic>=2.9,<3
+pydantic-settings>=2.6,<3
+chromadb>=1.0,<2
+tokenizers<1
+sqlglot>=26,<31
+plotly>=5.24,<7
+pandas>=2.2,<3
+torch==2.13.0  # newest version that ZeroGPU lists
+transformers>=5.2,<6
+accelerate
+spaces

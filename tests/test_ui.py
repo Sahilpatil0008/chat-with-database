@@ -5,7 +5,7 @@ from streamlit.testing.v1 import AppTest
 
 from app.config import ROOT
 from app.ui import charts, dashboard
-from app.ui.query_inspector import to_csv
+from app.utils.helpers import to_csv
 
 
 @pytest.fixture

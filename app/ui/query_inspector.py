@@ -7,27 +7,11 @@ import streamlit as st
 from app.schemas.response_schemas import FinalResponse
 from app.schemas.sql_schemas import QueryAttempt
 from app.ui import charts
-from app.utils.helpers import humanize
+from app.utils.helpers import humanize, to_csv, to_frame
 
 STATUS = {"answered": ("Answered", "green", ":material/check_circle:"), "clarification": ("Needs detail", "blue", ":material/help:"),
           "unanswerable": ("Not in the data", "gray", ":material/info:"), "blocked": ("Blocked", "red", ":material/block:"),
           "failed": ("Failed", "orange", ":material/error:")}
-
-
-def to_frame(columns: list[str], rows: list[list]) -> pd.DataFrame:
-    """Build a DataFrame, renaming duplicate column names that Streamlit cannot show."""
-    seen: dict[str, int] = {}
-    names = []
-    for c in columns:
-        seen[c] = seen.get(c, 0) + 1
-        names.append(c if seen[c] == 1 else f"{c}_{seen[c]}")
-    return pd.DataFrame(rows, columns=names)
-
-
-def to_csv(df: pd.DataFrame) -> bytes:
-    """CSV for spreadsheets. Text that a spreadsheet would run as a formula is neutralised."""
-    safe = df.map(lambda v: "'" + v if isinstance(v, str) and v[:1] in "=+-@\t\r" else v)
-    return safe.to_csv(index=False).encode("utf-8-sig")
 
 
 def render_badges(r: FinalResponse) -> None:
