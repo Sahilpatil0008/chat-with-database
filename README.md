@@ -1,5 +1,7 @@
 # Chat with your database
 
+**[Try the live demo](https://chat-with-database-2aesfpxmfmymnp7zvrtmwn.streamlit.app/)**. It uses made-up shop data and the built-in rules only. To use the trained model as well, run the app on your computer.
+
 Ask business questions in plain English and get answers from a real SQL database. The app finds the relevant part of the schema, writes SQL, checks it, runs it on a read-only connection, repairs it if it fails, and shows the result with the SQL behind it.
 
 ![A question answered by the trained model on this computer, with its result table](docs/chat.png)
